@@ -1,0 +1,8 @@
+# Cor de fundo clara suave (até adicionarmos o wallpaper da coruja)
+swaybg -c "#eef2f6" >/dev/null 2>&1 &
+
+# Barra Superior (Relógio, Wi-Fi, Volume, Bateria)
+waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
+
+# Barra Inferior (Menu, Chromium e janelas abertas)
+waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
