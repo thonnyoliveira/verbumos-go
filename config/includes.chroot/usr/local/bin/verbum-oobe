@@ -60,7 +60,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 pass
             elif mode == "cancel-user":
                 subprocess.Popen(["labwc", "--exit"])
-            if mode in ("install", "cancel-user") and browser_proc:
+            if mode in ("install", "try", "cancel-user") and browser_proc:
                 browser_proc.terminate()
             return
 
