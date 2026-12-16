@@ -2,13 +2,7 @@
   "layer": "top",
   "position": "bottom",
   "height": 42,
-  "modules-left": [
-    "custom/launcher",
-    "custom/chromium",
-    "custom/gmail",
-    "custom/drive",
-    "custom/youtube"
-  ],
+  "modules-left": ["custom/launcher", "custom/files", "custom/chromium"],
   "modules-center": ["wlr/taskbar"],
   "modules-right": [],
 
@@ -17,25 +11,15 @@
     "on-click": "fuzzel",
     "tooltip": false
   },
+  "custom/files": {
+    "format": "   Arquivos ",
+    "on-click": "pcmanfm",
+    "tooltip": "Gerenciador de Arquivos"
+  },
   "custom/chromium": {
     "format": "   Web ",
     "on-click": "chromium",
     "tooltip": "Navegador Chromium"
-  },
-  "custom/gmail": {
-    "format": "   Gmail ",
-    "on-click": "chromium --app=https://mail.google.com",
-    "tooltip": "Gmail"
-  },
-  "custom/drive": {
-    "format": "   Drive ",
-    "on-click": "chromium --app=https://drive.google.com",
-    "tooltip": "Google Drive"
-  },
-  "custom/youtube": {
-    "format": "   YouTube ",
-    "on-click": "chromium --app=https://www.youtube.com",
-    "tooltip": "YouTube"
   },
   "wlr/taskbar": {
     "format": "{icon} {title:.20}",
