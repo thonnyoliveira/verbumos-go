@@ -97,7 +97,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         # chpasswd uses colon/newline delimiters; reject them to prevent
         # malformed input from becoming additional account records.
-        if ":" in password or "\\n" in password or "\\r" in password:
+        if ":" in password or "\n" in password or "\r" in password:
             self.send_json(400, {"ok": False, "message": "A senha contém caracteres inválidos."})
             return
 
