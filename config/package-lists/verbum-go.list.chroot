@@ -36,3 +36,7 @@ firmware-linux-free
 # Fontes e Ícones (essenciais para a Waybar)
 fonts-noto
 fonts-font-awesome
+
+# Instalador Gráfico (Criação de Conta Local)
+calamares
+calamares-settings-debian
