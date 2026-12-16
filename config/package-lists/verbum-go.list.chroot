@@ -48,6 +48,9 @@ gvfs-backends
 network-manager-gnome
 papirus-icon-theme
 
+# Captura de Tela (Wayland)
+grim
+slurp
 # Suporte Gráfico e Áudio Bluetooth
 bluez
 blueman
