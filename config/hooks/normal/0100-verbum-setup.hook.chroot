@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-chmod +x /usr/local/bin/verbum-powermenu || true
+chmod +x /usr/local/bin/verbum-powermenu || true\nchmod +x /usr/local/bin/verbum-quick-controls || true
 chmod +x /usr/local/bin/verbum-session || true
 chmod +x /usr/local/bin/verbum-oobe || true
 chmod +x /usr/local/bin/verbum-create-user-session || true
