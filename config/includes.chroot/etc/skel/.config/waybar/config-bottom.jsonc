@@ -1,0 +1,24 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 42,
+  "modules-left": ["custom/launcher", "custom/chromium"],
+  "modules-center": ["wlr/taskbar"],
+  "modules-right": [],
+
+  "custom/launcher": {
+    "format": " Apps ",
+    "on-click": "fuzzel",
+    "tooltip": false
+  },
+  "custom/chromium": {
+    "format": "   Web ",
+    "on-click": "chromium",
+    "tooltip": false
+  },
+  "wlr/taskbar": {
+    "format": "{icon} {title:.20}",
+    "icon-size": 20,
+    "on-click": "activate"
+  }
+}
