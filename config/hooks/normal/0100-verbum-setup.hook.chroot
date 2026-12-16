@@ -2,4 +2,5 @@
 set -e
 
 chmod +x /usr/local/bin/verbum-powermenu || true
+systemctl enable lightdm || true
 plymouth-set-default-theme -R verbum-go || true
