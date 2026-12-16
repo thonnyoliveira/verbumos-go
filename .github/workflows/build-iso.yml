@@ -8,28 +8,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar código do repositório
+      - name: Descarregar código do repositório
         uses: actions/checkout@v4
 
-      - name: Instalar ferramentas do Debian Live Build
+      - name: Instalar debootstrap no servidor anfitrião
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap debian-archive-keyring systemd-container qemu-user-static
+          sudo apt-get install -y debootstrap debian-archive-keyring
+          [ -f /usr/share/debootstrap/scripts/trixie ] || sudo ln -s sid /usr/share/debootstrap/scripts/trixie
 
-      - name: Preparar permissões
+      - name: Criar ambiente limpo Debian 13 (Trixie)
         run: |
-          chmod +x config/hooks/normal/*.hook.chroot || true
-          chmod +x config/includes.chroot/usr/local/bin/* || true
+          sudo mkdir -p /srv/debian-build
+          sudo debootstrap --arch=amd64 --include=live-build,ca-certificates,gnupg trixie /srv/debian-build http://deb.debian.org/debian/
+          sudo mkdir -p /srv/debian-build/workspace
+          sudo cp -a . /srv/debian-build/workspace/
+          sudo chmod +x /srv/debian-build/workspace/auto/* || true
+          sudo chmod +x /srv/debian-build/workspace/config/hooks/normal/*.hook.chroot || true
+          sudo chmod +x /srv/debian-build/workspace/config/includes.chroot/usr/local/bin/* || true
 
-      - name: Compilar ISO (Nativo sem Docker)
+      - name: Compilar ISO no Debian 13 oficial
         run: |
-          sudo lb clean
-          sudo lb config
-          sudo lb build
+          sudo mount --bind /dev /srv/debian-build/dev
+          sudo mount --bind /dev/pts /srv/debian-build/dev/pts
+          sudo mount -t proc proc /srv/debian-build/proc
+          sudo mount -t sysfs sysfs /srv/debian-build/sys
+          sudo chroot /srv/debian-build /bin/bash -c "cd /workspace && lb clean && lb config && lb build"
 
-      - name: Renomear ISO gerada
+      - name: Desmontar pontos do sistema e recolher ISO
+        if: always()
         run: |
-          mv *.iso verbumos-go-amd64.iso || true
+          sudo umount -lf /srv/debian-build/dev/pts || true
+          sudo umount -lf /srv/debian-build/dev || true
+          sudo umount -lf /srv/debian-build/proc || true
+          sudo umount -lf /srv/debian-build/sys || true
+          sudo mv /srv/debian-build/workspace/*.iso ./verbumos-go-amd64.iso || true
 
       - name: Publicar ISO como Artefato para Download
         uses: actions/upload-artifact@v4
