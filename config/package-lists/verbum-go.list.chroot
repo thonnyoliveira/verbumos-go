@@ -47,3 +47,8 @@ gvfs
 gvfs-backends
 network-manager-gnome
 papirus-icon-theme
+
+# Suporte Gráfico e Áudio Bluetooth
+bluez
+blueman
+libspa-0.2-bluetooth
