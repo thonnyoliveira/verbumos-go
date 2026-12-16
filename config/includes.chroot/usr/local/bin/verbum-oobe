@@ -95,6 +95,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not fullname or not password or len(password) > 1024:
             self.send_json(400, {"ok": False, "message": "Preencha nome, usuário e senha."})
             return
+        # chpasswd uses colon/newline delimiters; reject them to prevent
+        # malformed input from becoming additional account records.
+        if ":" in password or "\\n" in password or "\\r" in password:
+            self.send_json(400, {"ok": False, "message": "A senha contém caracteres inválidos."})
+            return
 
         created = subprocess.run(
             ["sudo", "useradd", "-m", "-c", fullname, "-s", "/bin/bash",
