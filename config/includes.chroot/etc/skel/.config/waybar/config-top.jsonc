@@ -1,0 +1,30 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "modules-left": ["custom/os"],
+  "modules-center": ["clock"],
+  "modules-right": ["network", "pulseaudio", "battery"],
+
+  "custom/os": {
+    "format": "VerbumOS Go",
+    "tooltip": false
+  },
+  "clock": {
+    "format": "{:%a, %d %b  %H:%M}"
+  },
+  "network": {
+    "format-wifi": "  {essid}",
+    "format-ethernet": "  Cabo",
+    "format-disconnected": "⚠ Desconectado"
+  },
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-muted": " Mudo",
+    "on-click": "pavucontrol"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-icons": ["", "", "", "", ""]
+  }
+}
