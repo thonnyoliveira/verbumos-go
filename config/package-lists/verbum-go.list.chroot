@@ -40,3 +40,10 @@ fonts-font-awesome
 # Instalador Gráfico (Criação de Conta Local)
 calamares
 calamares-settings-debian
+
+# Gerenciador de Arquivos, Wi-Fi Gráfico e Ícones
+pcmanfm
+gvfs
+gvfs-backends
+network-manager-gnome
+papirus-icon-theme
