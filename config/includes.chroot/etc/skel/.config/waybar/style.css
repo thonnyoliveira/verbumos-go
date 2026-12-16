@@ -1,0 +1,42 @@
+* {
+  font-family: "Noto Sans", "Font Awesome 6 Free", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background-color: rgba(245, 247, 250, 0.92);
+  color: #2b303a;
+  border-bottom: 1px solid #dce2e8;
+  border-top: 1px solid #dce2e8;
+}
+
+#custom-os, #clock, #network, #pulseaudio, #battery {
+  padding: 0 12px;
+}
+
+#custom-launcher, #custom-chromium {
+  background-color: #e6ecf2;
+  color: #1f242d;
+  border-radius: 6px;
+  margin: 5px 4px;
+  padding: 0 12px;
+  font-weight: bold;
+}
+
+#custom-launcher:hover, #custom-chromium:hover {
+  background-color: #d5e0eb;
+}
+
+#taskbar button {
+  padding: 0 10px;
+  margin: 4px 2px;
+  border-radius: 6px;
+  color: #2b303a;
+}
+
+#taskbar button.active {
+  background-color: #dce6f2;
+  font-weight: bold;
+}
