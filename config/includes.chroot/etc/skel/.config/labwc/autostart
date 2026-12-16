@@ -1,22 +1,23 @@
-# Fundo claro suave (#eef2f6) para transição contínua
-swaybg -c "#eef2f6" >/dev/null 2>&1 &
+# VerbumOS Go — sessão Labwc
+# Wallpaper default e serviços de desktop
+swaybg -c "#e9effb" >/dev/null 2>&1 &
 
-# Serviços de rede, Bluetooth e permissões
+# Rede, Bluetooth e autenticação de privilégios
 nm-applet --indicator >/dev/null 2>&1 &
 blueman-applet >/dev/null 2>&1 &
 lxpolkit >/dev/null 2>&1 &
 
-# Barra Superior
+# Painel superior: indicadores de sistema
 waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
 
-# Se estiver rodando pela ISO (modo Live), abre a tela de Boas-vindas estilo ChromeOS Flex
+# Na sessão Live, iniciar OOBE antes de revelar o desktop completo
 if [ -d /run/live/medium ]; then
   (
     python3 /usr/local/bin/verbum-oobe
-    swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
+    swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb" >/dev/null 2>&1 &
     waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
   ) &
 else
-  swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
+  swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb" >/dev/null 2>&1 &
   waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
 fi
