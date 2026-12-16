@@ -1,9 +1,9 @@
 name: Build VerbumOS Go ISO
 
 on:
+  workflow_dispatch: # Permite disparar manualmente pelo botão no GitHub
   push:
-    branches: [ "main" ]
-  workflow_dispatch:
+    branches: [ main ]
 
 jobs:
   build-iso:
@@ -13,31 +13,29 @@ jobs:
       - name: Baixar código do repositório
         uses: actions/checkout@v4
 
-      - name: Preparar permissões
-        run: chmod +x auto/config
-
-      - name: Compilar ISO no contêiner Debian 13 (Trixie)
+      - name: Instalar ferramentas do Debian Live Build
         run: |
-          docker run --rm --privileged \
-            -v "${{ github.workspace }}:/work" \
-            -w /work \
-            debian:trixie \
-            bash -c "
-              set -e
-              apt-get update
-              apt-get install -y live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools
-              lb clean --purge
-              lb config
-              lb build
-            "
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap systemd-container qemu-user-static
+
+      - name: Preparar permissões
+        run: |
+          chmod +x config/hooks/normal/*.hook.chroot || true
+          chmod +x config/includes.chroot/usr/local/bin/* || true
+
+      - name: Compilar ISO (Nativo sem Docker)
+        run: |
+          sudo lb clean
+          sudo lb config
+          sudo lb build
 
       - name: Renomear ISO gerada
         run: |
-          mv live-image-amd64.hybrid.iso verbumos-go-amd64.iso
+          mv *.iso verbumos-go-amd64.iso || true
 
       - name: Publicar ISO como Artefato para Download
         uses: actions/upload-artifact@v4
         with:
           name: verbumos-go-iso
           path: verbumos-go-amd64.iso
-          retention-days: 7
+          compression-level: 0
