@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme>
+    <name>VerbumLight</name>
+    <cornerRadius>10</cornerRadius>
+    <titlebar>
+      <layout>:iconify,maximize,close</layout>
+    </titlebar>
+  </theme>
+
+  <keyboard>
+    <default />
+    <keybind key="Super_L">
+      <action name="Execute" command="fuzzel" />
+    </keybind>
+  </keyboard>
+</labwc_config>
