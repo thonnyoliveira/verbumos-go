@@ -1,0 +1,84 @@
+/* VerbumOS Go — cohesive GTK 3 widget styling */
+@define-color verbum_ink #20283b;
+@define-color verbum_muted #71809a;
+@define-color verbum_blue #657ee8;
+@define-color verbum_lavender #a99aef;
+@define-color verbum_mint #72d8d0;
+@define-color verbum_surface #edf3fc;
+@define-color verbum_border #c8d6eb;
+
+* {
+  font-family: "Noto Sans", sans-serif;
+  color: @verbum_ink;
+  -GtkWidget-focus-line-width: 2;
+  -GtkWidget-focus-line-pattern: "";
+}
+
+window, dialog {
+  background-color: @verbum_surface;
+}
+
+headerbar {
+  background-image: linear-gradient(to right, #f7faff, #f0efff);
+  border-bottom: 1px solid @verbum_border;
+  box-shadow: none;
+  min-height: 34px;
+}
+
+button {
+  background-image: linear-gradient(to bottom, #ffffff, #eaf1fb);
+  border: 1px solid @verbum_border;
+  border-radius: 9px;
+  padding: 6px 12px;
+  box-shadow: none;
+}
+
+button:hover {
+  background-image: linear-gradient(to bottom, #ffffff, #dfe9fa);
+  border-color: #aabce2;
+}
+
+button:active, button:checked {
+  background-image: linear-gradient(to bottom, #dce7f8, #e8e3fb);
+  border-color: @verbum_lavender;
+}
+
+entry, spinbutton, combobox, textview {
+  background-color: #ffffff;
+  border: 1px solid @verbum_border;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: none;
+}
+
+entry:focus, spinbutton:focus, combobox:focus, textview:focus {
+  border-color: @verbum_blue;
+  box-shadow: 0 0 0 2px alpha(@verbum_blue, 0.18);
+}
+
+menu, popover, .menu {
+  background-color: #f8faff;
+  border: 1px solid @verbum_border;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+menuitem:hover, modelbutton:hover {
+  background-image: linear-gradient(to right, #e1ebfb, #eee8fc);
+  border-radius: 7px;
+}
+
+selection {
+  background-color: #cddaf8;
+  color: @verbum_ink;
+}
+
+progressbar progress, scale highlight {
+  background-image: linear-gradient(to right, @verbum_mint, @verbum_blue, @verbum_lavender);
+}
+
+tooltip {
+  background-color: #f8faff;
+  border: 1px solid @verbum_border;
+  border-radius: 8px;
+}
