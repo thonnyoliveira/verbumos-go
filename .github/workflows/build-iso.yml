@@ -1,9 +1,7 @@
 name: Build VerbumOS Go ISO
 
 on:
-  workflow_dispatch: # Permite disparar manualmente pelo botão no GitHub
-  push:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build-iso:
@@ -16,7 +14,7 @@ jobs:
       - name: Instalar ferramentas do Debian Live Build
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap systemd-container qemu-user-static
+          sudo apt-get install -y live-build debootstrap debian-archive-keyring systemd-container qemu-user-static
 
       - name: Preparar permissões
         run: |
