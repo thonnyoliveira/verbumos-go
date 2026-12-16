@@ -10,9 +10,12 @@ dbus
 libpam-systemd
 polkitd
 
-# Servidor Gráfico e Gerenciador de Login
+# Servidor Gráfico, Drivers de Entrada e Gerenciador de Login
 xserver-xorg-core
+xserver-xorg-input-all
 xinit
+xwayland
+libgl1-mesa-dri
 lightdm
 lightdm-gtk-greeter
 
