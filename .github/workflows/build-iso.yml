@@ -1,0 +1,43 @@
+name: Build VerbumOS Go ISO
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar permissões
+        run: chmod +x auto/config
+
+      - name: Compilar ISO no contêiner Debian 13 (Trixie)
+        run: |
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            debian:trixie \
+            bash -c "
+              set -e
+              apt-get update
+              apt-get install -y live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools
+              lb clean --purge
+              lb config
+              lb build
+            "
+
+      - name: Renomear ISO gerada
+        run: |
+          mv live-image-amd64.hybrid.iso verbumos-go-amd64.iso
+
+      - name: Publicar ISO como Artefato para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: verbumos-go-iso
+          path: verbumos-go-amd64.iso
+          retention-days: 7
