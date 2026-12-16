@@ -1,12 +1,24 @@
-# Papel de parede do VerbumOS Go com fundo claro de apoio
-swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
+# 1. Mantém o fundo claro suave (#eef2f6) idêntico ao Plymouth no primeiro instante
+swaybg -c "#eef2f6" >/dev/null 2>&1 &
 
-# Ícones gráficos de Wi-Fi e Bluetooth na barra superior
+# 2. Serviços essenciais (Wi-Fi, Bluetooth, Permissões)
 nm-applet --indicator >/dev/null 2>&1 &
 blueman-applet >/dev/null 2>&1 &
+lxpolkit >/dev/null 2>&1 &
 
-# Barra Superior (Relógio, Wi-Fi, Bluetooth, Volume, Bateria e Energia)
+# 3. Barra Superior discreta (Relógio, Wi-Fi, Energia)
 waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
 
-# Barra Inferior (Menu, Arquivos, Chromium e janelas abertas)
-waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
+# 4. Fluxo estilo ChromeOS Flex:
+# Se estiver rodando pela ISO (modo Live), abre direto o assistente de boas-vindas/instalação.
+# Se o usuário fechar o assistente para "Testar", carrega o papel de parede e a barra inferior.
+if [ -d /run/live/medium ]; then
+  (
+    sudo -E calamares
+    swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
+    waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
+  ) &
+else
+  swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
+  waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
+fi
