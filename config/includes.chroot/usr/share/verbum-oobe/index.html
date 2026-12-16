@@ -50,7 +50,7 @@ h1 { font-size:clamp(32px,4vw,46px); line-height:1.12; letter-spacing:-.04em; fo
 .actions { display:flex; gap:12px; }
 button { font:inherit; cursor:pointer; transition:transform .16s ease, box-shadow .16s ease, background .16s ease; }
 .btn-primary { border:0; border-radius:14px; padding:14px 26px; color:white; font-size:14px; font-weight:700; background:linear-gradient(135deg,var(--blue),var(--violet)); box-shadow:0 8px 20px rgba(99,113,204,.25); }
-.btn-primary:hover { transform:translateY(-1px); box-shadow:0 12px 25px rgba(99,113,204,.32); }
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 12px 25px rgba(99,113,204,.32); }\n.btn-primary:disabled { cursor:wait; opacity:.65; transform:none; box-shadow:none; }
 .btn-secondary { border:1px solid var(--line); border-radius:14px; padding:13px 22px; color:#596681; background:rgba(255,255,255,.62); font-size:14px; font-weight:650; }
 .btn-back { background:transparent; border:0; color:#6579bd; font-size:14px; font-weight:700; padding:4px 0; margin-bottom:26px; }
 .choice-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center; flex:1; }
@@ -125,7 +125,21 @@ let mode='install';
 if(window.location.hash==='#create-user') go('screen-user');
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 function selectMode(m){mode=m;document.getElementById('card-install').classList.toggle('selected',m==='install');document.getElementById('card-try').classList.toggle('selected',m==='try');}
-function confirmChoice(){document.getElementById('status-msg').textContent=mode==='install'?'Abrindo instalador…':'Preparando área de trabalho…';fetch('/action?mode='+mode);}
+async function confirmChoice(){
+  const status=document.getElementById('status-msg');
+  const button=document.querySelector('#screen-choice .btn-primary');
+  button.disabled=true;
+  status.textContent=mode==='install'?'Solicitando abertura do instalador…':'Preparando área de trabalho…';
+  try{
+    const response=await fetch('/action?mode='+encodeURIComponent(mode),{cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok||!result.ok) throw new Error(result.message||'Ação não iniciada.');
+    status.textContent=mode==='install'?'Instalador solicitado.':'Entrando no ambiente Live…';
+  }catch(error){
+    status.textContent='Não foi possível iniciar. Verifique os privilégios e tente novamente.';
+    button.disabled=false;
+  }
+}
 async function createUser(){const fn=document.getElementById('fullname').value.trim();const un=document.getElementById('username').value.trim().toLowerCase();const pw=document.getElementById('password').value;if(!fn||!un||!pw){document.getElementById('user-msg').textContent='Preencha nome, usuário e senha.';return;}document.getElementById('user-msg').textContent='Criando conta local…';try{const response=await fetch('/create-user',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullname:fn,username:un,password:pw})});const result=await response.json();document.getElementById('user-msg').textContent=result.message|| (response.ok?'Conta criada.':'Não foi possível criar a conta.');if(!response.ok)return;}catch(e){document.getElementById('user-msg').textContent='Falha de comunicação com o configurador.';}}
 function cancelUser(){fetch('/action?mode=cancel-user');}
 </script>
