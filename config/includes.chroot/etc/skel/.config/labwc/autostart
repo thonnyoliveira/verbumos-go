@@ -2,6 +2,9 @@
 # Wallpaper oficial Verbum aplicado desde o início da sessão
 swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb" >/dev/null 2>&1 &
 
+# Central de notificações Mako
+mako >/dev/null 2>&1 &
+
 # Rede, Bluetooth e autenticação de privilégios
 nm-applet --indicator >/dev/null 2>&1 &
 blueman-applet >/dev/null 2>&1 &
