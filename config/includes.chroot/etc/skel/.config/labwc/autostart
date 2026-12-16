@@ -1,8 +1,11 @@
 # Papel de parede do VerbumOS Go com fundo claro de apoio
 swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
 
+# Ícone gráfico interativo de Wi-Fi na barra superior
+nm-applet --indicator >/dev/null 2>&1 &
+
 # Barra Superior (Relógio, Wi-Fi, Volume, Bateria)
 waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
 
-# Barra Inferior (Menu, Chromium e janelas abertas)
+# Barra Inferior (Menu, Arquivos, Chromium e janelas abertas)
 waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
