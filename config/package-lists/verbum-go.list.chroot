@@ -1,0 +1,38 @@
+# Sistema Base e Live
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+curl
+wget
+ca-certificates
+
+# Interface Gráfica (Wayland + Labwc)
+labwc
+xwayland
+waybar
+swaybg
+fuzzel
+lightdm
+lightdm-gtk-greeter
+xdg-desktop-portal-wlr
+xdg-utils
+plymouth
+plymouth-themes
+
+# Navegador (Núcleo Web-first)
+chromium
+chromium-l10n
+
+# Áudio, Rede e Hardware
+network-manager
+pipewire-audio
+wireplumber
+pavucontrol
+brightnessctl
+firmware-linux-free
+
+# Fontes e Ícones (essenciais para a Waybar)
+fonts-noto
+fonts-font-awesome
