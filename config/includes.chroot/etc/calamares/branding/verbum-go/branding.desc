@@ -1,0 +1,31 @@
+---
+componentName: verbum-go
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,560px
+windowPlacement: center
+
+strings:
+    productName:         "VerbumOS Go"
+    shortProductName:    "VerbumOS Go"
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       "VerbumOS Go"
+    shortVersionedName:  "VerbumOS Go"
+    bootloaderEntryName: "VerbumOS Go"
+    productUrl:          "https://verbumos.eu.org"
+
+images:
+    productLogo:         "/usr/share/plymouth/themes/verbum-go/owl-logo.png"
+    productIcon:         "/usr/share/plymouth/themes/verbum-go/owl-logo.png"
+    productWelcome:      "/usr/share/plymouth/themes/verbum-go/owl-logo.png"
+
+slideshowAPI: 2
+
+style:
+    SidebarBackground:    "#f5f7fa"
+    SidebarText:          "#5a6577"
+    SidebarTextCurrent:   "#1d63b8"
+    SidebarBackgroundCurrent: "#dce6f2"
