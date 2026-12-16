@@ -2,6 +2,10 @@
 set -e
 
 chmod +x /usr/local/bin/verbum-powermenu || true
+chmod +x /usr/local/bin/verbum-session || true
+chmod +x /usr/local/bin/verbum-oobe || true
+chmod +x /usr/local/bin/verbum-create-user-session || true
+
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
 systemctl enable lightdm || true
 plymouth-set-default-theme -R verbum-go || true
