@@ -9,6 +9,7 @@ locales
 dbus
 libpam-systemd
 polkitd
+rfkill
 
 # Servidor Gráfico, Drivers de Entrada e Gerenciador de Login
 xserver-xorg-core
