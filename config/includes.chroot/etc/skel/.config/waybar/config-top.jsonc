@@ -4,7 +4,7 @@
   "height": 28,
   "modules-left": ["custom/os"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "pulseaudio", "battery"],
+  "modules-right": ["tray", "pulseaudio", "battery", "custom/power"],
 
   "custom/os": {
     "format": "VerbumOS Go",
@@ -25,5 +25,10 @@
   "battery": {
     "format": "{icon} {capacity}%",
     "format-icons": ["", "", "", "", ""]
+  },
+  "custom/power": {
+    "format": "",
+    "on-click": "bash /usr/local/bin/verbum-powermenu",
+    "tooltip": "Desligar ou Reiniciar"
   }
 }
