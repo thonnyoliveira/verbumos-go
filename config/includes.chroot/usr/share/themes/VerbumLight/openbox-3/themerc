@@ -1,7 +1,7 @@
 # Bordas da janela
 border.width: 1
-window.active.border.color: #cfd6df
-window.inactive.border.color: #dce1e8
+window.active.border.color: #b9c9e6
+window.inactive.border.color: #d8e0ef
 
 # Espaçamento da barra de título
 padding.width: 10
@@ -11,15 +11,15 @@ window.titlebar.padding.height: 6
 
 # Fundo da barra de título (paleta clara suave)
 window.active.title.bg: flat solid
-window.active.title.bg.color: #f5f7fa
+window.active.title.bg.color: #edf2ff
 window.inactive.title.bg: flat solid
-window.inactive.title.bg.color: #ebeef2
+window.inactive.title.bg.color: #e9edf6
 
 # Título da janela
 window.active.label.bg: parentrelative
-window.active.label.text.color: #2b303a
+window.active.label.text.color: #303a58
 window.inactive.label.bg: parentrelative
-window.inactive.label.text.color: #848d9a
+window.inactive.label.text.color: #7d879f
 window.label.text.justify: left
 
 # Tamanho e espaçamento dos botões semáforo
@@ -37,10 +37,10 @@ window.inactive.button.hover.bg: parentrelative
 
 # Estilo do menu de contexto das janelas
 menu.border.width: 1
-menu.border.color: #cfd6df
+menu.border.color: #b9c9e6
 menu.items.bg: flat solid
-menu.items.bg.color: #f5f7fa
+menu.items.bg.color: #f1f5fc
 menu.items.text.color: #2b303a
 menu.items.active.bg: flat solid
-menu.items.active.bg.color: #dce6f2
-menu.items.active.text.color: #1f242d
+menu.items.active.bg.color: #dce5fb
+menu.items.active.text.color: #394a82
