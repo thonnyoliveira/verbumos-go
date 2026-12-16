@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 import http.server
+import json
+import re
 import socketserver
 import subprocess
 import sys
 import threading
-import urllib.parse
 from pathlib import Path
 
 MODE_CREATE_USER = "--create-user" in sys.argv
@@ -20,9 +21,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def send_json(self, status, payload):
+        data = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
-        parsed = urllib.parse.urlparse(self.path)
-        params = urllib.parse.parse_qs(parsed.query)
+        from urllib.parse import urlparse
+        parsed = urlparse(self.path)
 
         # Chromium blocks file:// resources loaded from an HTTP app page.
         # Serve the installed brand asset through this local-only HTTP server.
@@ -41,32 +51,73 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/action":
-            mode = params.get("mode", [""])[0]
-            self.send_response(200)
-            self.end_headers()
+            from urllib.parse import parse_qs
+            mode = parse_qs(parsed.query).get("mode", [""])[0]
+            self.send_json(200, {"ok": True})
             if mode == "install":
                 subprocess.Popen(["sudo", "-E", "calamares"])
+            elif mode == "try":
+                pass
             elif mode == "cancel-user":
                 subprocess.Popen(["labwc", "--exit"])
-            if browser_proc:
+            if mode in ("install", "cancel-user") and browser_proc:
                 browser_proc.terminate()
             return
 
+        # Legacy password-in-URL endpoint intentionally removed.
         if parsed.path == "/create-user":
-            fullname = params.get("fullname", ["Usuário"])[0]
-            username = params.get("username", [""])[0]
-            password = params.get("password", [""])[0]
-            self.send_response(200)
-            self.end_headers()
-            if username and password:
-                subprocess.run(["sudo", "useradd", "-m", "-c", fullname, "-s", "/bin/bash", "-G", "sudo,audio,video,network,bluetooth", username])
-                subprocess.run(["sudo", "chpasswd"], input=f"{username}:{password}".encode())
-            subprocess.Popen(["labwc", "--exit"])
-            if browser_proc:
-                browser_proc.terminate()
+            self.send_error(405, "Use POST")
             return
 
         super().do_GET()
+
+    def do_POST(self):
+        if self.path != "/create-user":
+            self.send_error(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 1 or length > 8192:
+                self.send_json(413, {"ok": False, "message": "Dados inválidos."})
+                return
+            payload = json.loads(self.rfile.read(length))
+        except (ValueError, json.JSONDecodeError):
+            self.send_json(400, {"ok": False, "message": "Requisição inválida."})
+            return
+
+        fullname = str(payload.get("fullname", "")).strip()[:120]
+        username = str(payload.get("username", "")).strip().lower()
+        password = str(payload.get("password", ""))
+
+        if not re.fullmatch(r"[a-z_][a-z0-9_-]{0,31}", username):
+            self.send_json(400, {"ok": False, "message": "Nome de usuário inválido."})
+            return
+        if not fullname or not password or len(password) > 1024:
+            self.send_json(400, {"ok": False, "message": "Preencha nome, usuário e senha."})
+            return
+
+        created = subprocess.run(
+            ["sudo", "useradd", "-m", "-c", fullname, "-s", "/bin/bash",
+             "-G", "sudo,audio,video,network,bluetooth", username],
+            capture_output=True, text=True
+        )
+        if created.returncode != 0:
+            self.send_json(409, {"ok": False, "message": "Não foi possível criar o usuário. Verifique se o nome já existe."})
+            return
+
+        password_result = subprocess.run(
+            ["sudo", "chpasswd"], input=f"{username}:{password}", text=True,
+            capture_output=True
+        )
+        if password_result.returncode != 0:
+            subprocess.run(["sudo", "userdel", "-r", username], capture_output=True)
+            self.send_json(500, {"ok": False, "message": "Falha ao definir senha; conta removida."})
+            return
+
+        self.send_json(200, {"ok": True, "message": "Conta criada."})
+        subprocess.Popen(["labwc", "--exit"])
+        if browser_proc:
+            browser_proc.terminate()
 
 with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
