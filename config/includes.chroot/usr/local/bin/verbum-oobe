@@ -53,14 +53,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if parsed.path == "/action":
             from urllib.parse import parse_qs
             mode = parse_qs(parsed.query).get("mode", [""])[0]
+            if mode not in ("install", "try", "cancel-user"):
+                self.send_json(400, {"ok": False, "message": "Ação inválida."})
+                return
+            try:
+                if mode == "install":
+                    subprocess.Popen(["sudo", "-E", "calamares"])
+                elif mode == "cancel-user":
+                    subprocess.Popen(["labwc", "--exit"])
+            except OSError:
+                self.send_json(500, {"ok": False, "message": "Não foi possível iniciar o processo solicitado."})
+                return
             self.send_json(200, {"ok": True})
-            if mode == "install":
-                subprocess.Popen(["sudo", "-E", "calamares"])
-            elif mode == "try":
-                pass
-            elif mode == "cancel-user":
-                subprocess.Popen(["labwc", "--exit"])
-            if mode in ("install", "try", "cancel-user") and browser_proc:
+            if browser_proc:
                 browser_proc.terminate()
             return
 
