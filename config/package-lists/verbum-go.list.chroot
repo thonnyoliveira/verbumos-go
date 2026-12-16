@@ -1,57 +1,43 @@
-# Sistema Base e Live
+# Base do Sistema Live (cria o usuário temporário na RAM ao testar a ISO)
 live-boot
 live-config
 live-config-systemd
 systemd-sysv
-sudo
-curl
-wget
-ca-certificates
 
-# Interface Gráfica (Wayland + Labwc)
-labwc
-xwayland
-waybar
-swaybg
-fuzzel
+# Gerenciador de Login Gráfico
 lightdm
 lightdm-gtk-greeter
-xdg-desktop-portal-wlr
-xdg-utils
-plymouth
-plymouth-themes
 
-# Navegador (Núcleo Web-first)
-chromium
-chromium-l10n
-
-# Áudio, Rede e Hardware
-network-manager
-pipewire-audio
+# Interface Wayland, Barras, Menu e Utilitários (VerbumOS Go)
+labwc
+waybar
+fuzzel
+swaybg
+wl-clipboard
+grim
+slurp
+brightnessctl
+pipewire
+pipewire-pulse
 wireplumber
 pavucontrol
-brightnessctl
-firmware-linux-free
-
-# Fontes e Ícones (essenciais para a Waybar)
 fonts-noto
 fonts-font-awesome
 
-# Instalador Gráfico (Criação de Conta Local)
-calamares
-calamares-settings-debian
-
-# Gerenciador de Arquivos, Wi-Fi Gráfico e Ícones
+# Navegador Web-First, Arquivos, Rede, Bluetooth e Instalador
+chromium
+chromium-l10n
 pcmanfm
 gvfs
 gvfs-backends
+lxpolkit
+network-manager
 network-manager-gnome
-papirus-icon-theme
-
-# Captura de Tela (Wayland)
-grim
-slurp
-# Suporte Gráfico e Áudio Bluetooth
 bluez
 blueman
 libspa-0.2-bluetooth
+calamares
+calamares-settings-debian
+papirus-icon-theme
+plymouth
+plymouth-themes
