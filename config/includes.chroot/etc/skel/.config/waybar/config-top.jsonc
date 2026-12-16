@@ -5,7 +5,7 @@
   "margin": "0",
   "modules-left": ["custom/os", "custom/quick-controls"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "pulseaudio", "battery", "custom/power"],
+  "modules-right": [],
 
   "custom/quick-controls": {
     "format": "☷  Controles",
