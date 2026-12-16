@@ -8,6 +8,12 @@
     </titlebar>
   </theme>
 
+<windowRules>
+    <windowRule identifier="calamares">
+      <property name="serverDecoration">no</property>
+    </windowRule>
+  </windowRules>
+  
   <keyboard>
     <default />
 
