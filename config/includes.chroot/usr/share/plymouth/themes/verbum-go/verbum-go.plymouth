@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=VerbumOS Go
+Description=Tema de boot claro do VerbumOS Go com mascote da coruja
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/verbum-go
+ScriptFile=/usr/share/plymouth/themes/verbum-go/verbum-go.script
