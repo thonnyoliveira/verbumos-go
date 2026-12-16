@@ -1,25 +1,22 @@
-# Fundo claro suave (#eef2f6)
-Window.SetBackgroundTopColor(0.933, 0.949, 0.965);
-Window.SetBackgroundBottomColor(0.933, 0.949, 0.965);
+# Fundo preto puro (#000000) integrado à arte monocromática
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
 
-# Redimensiona e centraliza o mascote da coruja (180x180 px)
-logo_original = Image("owl-logo.png");
-logo.image = logo_original.Scale(180, 180);
-logo.sprite = Sprite(logo.image);
-logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
-logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 24);
+# Carrega e dimensiona proporcionalmente a tela monocromática
+splash_original = Image("boot-splash.png");
+altura_alvo = Window.GetHeight() * 0.78;
+largura_alvo = altura_alvo * (splash_original.GetWidth() / splash_original.GetHeight());
+splash.image = splash_original.Scale(largura_alvo, altura_alvo);
 
-# Nome do sistema abaixo da coruja
-titulo.image = Image.Text("VerbumOS Go", 0.17, 0.19, 0.23);
-titulo.sprite = Sprite(titulo.image);
-titulo.sprite.SetX(Window.GetWidth() / 2 - titulo.image.GetWidth() / 2);
-titulo.sprite.SetY(Window.GetHeight() / 2 + logo.image.GetHeight() / 2 + 12);
+splash.sprite = Sprite(splash.image);
+splash.sprite.SetX(Window.GetWidth() / 2 - splash.image.GetWidth() / 2);
+splash.sprite.SetY(Window.GetHeight() / 2 - splash.image.GetHeight() / 2);
 
-# Animacao suave de respiracao durante o carregamento
+# Pulso suave durante o carregamento do sistema
 tempo = 0;
 fun refresh_callback () {
-  tempo += 0.05;
-  opacidade = 0.82 + 0.18 * Math.Sin(tempo);
-  logo.sprite.SetOpacity(opacidade);
+  tempo += 0.04;
+  opacidade = 0.85 + 0.15 * Math.Sin(tempo);
+  splash.sprite.SetOpacity(opacidade);
 }
 Plymouth.SetRefreshFunction(refresh_callback);
