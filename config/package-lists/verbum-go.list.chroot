@@ -24,7 +24,7 @@ lightdm-gtk-greeter
 labwc
 waybar
 fuzzel
-mako
+mako-notifier
 libnotify-bin
 swaybg
 wl-clipboard
