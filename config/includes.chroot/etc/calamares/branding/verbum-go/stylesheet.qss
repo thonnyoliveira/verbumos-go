@@ -1,0 +1,49 @@
+#mainApp {
+    background-color: #ffffff;
+    color: #2b303a;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+QWidget {
+    background-color: #ffffff;
+    color: #2b303a;
+}
+
+#sidebarApp {
+    background-color: #f5f7fa;
+    border-right: 1px solid #dce2e8;
+}
+
+QPushButton {
+    background-color: #e6ecf2;
+    color: #1f242d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #d5e0eb;
+}
+
+QPushButton#nextButton, QPushButton#installButton {
+    background-color: #1d63b8;
+    color: #ffffff;
+}
+
+QPushButton#nextButton:hover, QPushButton#installButton:hover {
+    background-color: #165199;
+}
+
+QLineEdit, QComboBox {
+    background-color: #f5f7fa;
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+QLineEdit:focus, QComboBox:focus {
+    border: 1px solid #1d63b8;
+}
