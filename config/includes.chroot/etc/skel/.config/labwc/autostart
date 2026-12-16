@@ -1,5 +1,5 @@
-# Cor de fundo clara suave (até adicionarmos o wallpaper da coruja)
-swaybg -c "#eef2f6" >/dev/null 2>&1 &
+# Papel de parede do VerbumOS Go com fundo claro de apoio
+swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.png -m fill -c "#eef2f6" >/dev/null 2>&1 &
 
 # Barra Superior (Relógio, Wi-Fi, Volume, Bateria)
 waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
