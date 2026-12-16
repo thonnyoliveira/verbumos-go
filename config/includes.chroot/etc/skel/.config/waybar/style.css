@@ -12,11 +12,11 @@ window#waybar {
   border-top: 1px solid #dce2e8;
 }
 
-#custom-os, #clock, #network, #pulseaudio, #battery {
+#custom-os, #clock, #tray, #pulseaudio, #battery {
   padding: 0 12px;
 }
 
-#custom-launcher, #custom-chromium {
+#custom-launcher, #custom-files, #custom-chromium {
   background-color: #e6ecf2;
   color: #1f242d;
   border-radius: 6px;
@@ -25,7 +25,7 @@ window#waybar {
   font-weight: bold;
 }
 
-#custom-launcher:hover, #custom-chromium:hover {
+#custom-launcher:hover, #custom-files:hover, #custom-chromium:hover {
   background-color: #d5e0eb;
 }
 
