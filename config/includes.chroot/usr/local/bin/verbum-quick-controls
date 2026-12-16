@@ -1,31 +1,37 @@
 #!/bin/bash
-# VerbumOS Go — controles rápidos simples e acessíveis
+# VerbumOS Go — controles rápidos com retorno visual
+set -u
 
-OPCAO=$(printf "Wi-Fi: alternar\nBluetooth: alternar\nAbrir configurações de áudio\nAumentar brilho\nDiminuir brilho\nLimpar notificações" | fuzzel --dmenu --lines=6 --width=34 --prompt="Controles Verbum: ")
+OPCAO=$(printf "Wi-Fi: alternar\nBluetooth: alternar\nAbrir configurações de áudio\nAumentar brilho\nDiminuir brilho\nLimpar notificações" | fuzzel --dmenu --lines=6 --width=38 --prompt="Controles Verbum: ")
+[ -n "$OPCAO" ] || exit 0
+
+avisar() {
+  notify-send -a "VerbumOS Go" -t 2500 "Controles rápidos" "$1"
+}
 
 case "$OPCAO" in
   "Wi-Fi: alternar")
     if nmcli radio wifi | grep -q enabled; then
-      nmcli radio wifi off
+      nmcli radio wifi off && avisar "Wi-Fi desligado"
     else
-      nmcli radio wifi on
+      nmcli radio wifi on && avisar "Wi-Fi ligado"
     fi
     ;;
   "Bluetooth: alternar")
     if rfkill list bluetooth | grep -q "Soft blocked: yes"; then
-      rfkill unblock bluetooth
+      rfkill unblock bluetooth && avisar "Bluetooth desbloqueado"
     else
-      rfkill block bluetooth
+      rfkill block bluetooth && avisar "Bluetooth bloqueado"
     fi
     ;;
   "Abrir configurações de áudio")
     pavucontrol
     ;;
   "Aumentar brilho")
-    brightnessctl set +10%
+    brightnessctl set +10% && avisar "Brilho aumentado"
     ;;
   "Diminuir brilho")
-    brightnessctl set 10%-
+    brightnessctl set 10%- && avisar "Brilho reduzido"
     ;;
   "Limpar notificações")
     makoctl dismiss --all
