@@ -1,0 +1,14 @@
+#!/bin/bash
+OPCAO=$(printf "Desligar\nReiniciar\nEncerrar Sessão" | fuzzel --dmenu --lines=3 --width=24 --prompt="Energia: ")
+
+case "$OPCAO" in
+  "Desligar")
+    systemctl poweroff
+    ;;
+  "Reiniciar")
+    systemctl reboot
+    ;;
+  "Encerrar Sessão")
+    labwc --exit
+    ;;
+esac
