@@ -1,6 +1,9 @@
 name: Build VerbumOS Go ISO
 
 on:
+  push:
+    branches:
+      - visual/verbum-desktop-v1
   workflow_dispatch:
 
 jobs:
