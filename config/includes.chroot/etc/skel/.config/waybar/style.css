@@ -12,8 +12,13 @@ window#waybar {
   border-top: 1px solid #dce2e8;
 }
 
-#custom-os, #clock, #tray, #pulseaudio, #battery {
+#custom-os, #clock, #tray, #pulseaudio, #battery, #custom-power {
   padding: 0 12px;
+}
+
+#custom-power:hover {
+  background-color: #fde8e8;
+  color: #c53030;
 }
 
 #custom-launcher, #custom-files, #custom-chromium {
