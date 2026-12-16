@@ -10,7 +10,7 @@ window#waybar {
   background: rgba(235, 243, 255, 0.90);
   border-top: 1px solid rgba(180, 199, 229, 0.72);
 }
-#custom-os, #clock, #tray, #pulseaudio, #battery, #custom-power {
+#custom-os, #custom-quick-controls, #clock, #tray, #pulseaudio, #battery, #custom-power {
   margin: 4px 3px;
   padding: 0 11px;
   border-radius: 12px;
@@ -18,6 +18,8 @@ window#waybar {
   background: rgba(255, 255, 255, 0.54);
 }
 #custom-os { color: #4b55a4; font-weight: 700; letter-spacing: 0.2px; margin-left: 8px; }
+#custom-quick-controls { color: #5265ae; font-weight: 600; background: rgba(221, 231, 250, 0.76); }
+#custom-quick-controls:hover { background: rgba(205, 220, 248, 0.96); }
 #clock { font-weight: 600; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(191, 207, 237, 0.48); }
 #tray { background: transparent; }
 #pulseaudio:hover, #battery:hover, #clock:hover { background: rgba(255, 255, 255, 0.94); }
