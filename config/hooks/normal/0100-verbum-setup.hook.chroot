@@ -5,3 +5,7 @@ chmod +x /usr/local/bin/verbum-powermenu || true
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
 systemctl enable lightdm || true
 plymouth-set-default-theme -R verbum-go || true
+
+if [ -f /etc/calamares/settings.conf ]; then
+  sed -i 's/branding: debian/branding: verbum-go/g' /etc/calamares/settings.conf
+fi
