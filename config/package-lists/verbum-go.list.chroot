@@ -1,10 +1,18 @@
-# Base do Sistema Live (cria o usuário temporário na RAM ao testar a ISO)
+# Base do Sistema Live e Criação do Usuário Temporário
 live-boot
 live-config
 live-config-systemd
 systemd-sysv
+user-setup
+sudo
+locales
+dbus
+libpam-systemd
+polkitd
 
-# Gerenciador de Login Gráfico
+# Servidor Gráfico e Gerenciador de Login
+xserver-xorg-core
+xinit
 lightdm
 lightdm-gtk-greeter
 
