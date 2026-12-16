@@ -9,29 +9,33 @@ avisar() {
   notify-send -a "VerbumOS Go" -t 2500 "Controles rápidos" "$1"
 }
 
+falha() {
+  avisar "Não foi possível executar: $1"
+}
+
 case "$OPCAO" in
   "Wi-Fi: alternar")
     if nmcli radio wifi | grep -q enabled; then
-      nmcli radio wifi off && avisar "Wi-Fi desligado"
+      if nmcli radio wifi off; then avisar "Wi-Fi desligado"; else falha "Wi-Fi"; fi
     else
-      nmcli radio wifi on && avisar "Wi-Fi ligado"
+      if nmcli radio wifi on; then avisar "Wi-Fi ligado"; else falha "Wi-Fi"; fi
     fi
     ;;
   "Bluetooth: alternar")
     if rfkill list bluetooth | grep -q "Soft blocked: yes"; then
-      rfkill unblock bluetooth && avisar "Bluetooth desbloqueado"
+      if rfkill unblock bluetooth; then avisar "Bluetooth desbloqueado"; else falha "Bluetooth"; fi
     else
-      rfkill block bluetooth && avisar "Bluetooth bloqueado"
+      if rfkill block bluetooth; then avisar "Bluetooth bloqueado"; else falha "Bluetooth"; fi
     fi
     ;;
   "Abrir configurações de áudio")
     pavucontrol
     ;;
   "Aumentar brilho")
-    brightnessctl set +10% && avisar "Brilho aumentado"
+    if brightnessctl set +10%; then avisar "Brilho aumentado"; else falha "brilho"; fi
     ;;
   "Diminuir brilho")
-    brightnessctl set 10%- && avisar "Brilho reduzido"
+    if brightnessctl set 10%-; then avisar "Brilho reduzido"; else falha "brilho"; fi
     ;;
   "Limpar notificações")
     makoctl dismiss --all
