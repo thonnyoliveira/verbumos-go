@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=VerbumOS Go
+Comment=Sessão leve do VerbumOS Go
+Exec=/usr/local/bin/verbum-session
+Type=Application
