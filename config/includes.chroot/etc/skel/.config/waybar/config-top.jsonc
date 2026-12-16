@@ -4,7 +4,7 @@
   "height": 28,
   "modules-left": ["custom/os"],
   "modules-center": ["clock"],
-  "modules-right": ["network", "pulseaudio", "battery"],
+  "modules-right": ["tray", "pulseaudio", "battery"],
 
   "custom/os": {
     "format": "VerbumOS Go",
@@ -13,10 +13,9 @@
   "clock": {
     "format": "{:%a, %d %b  %H:%M}"
   },
-  "network": {
-    "format-wifi": "  {essid}",
-    "format-ethernet": "  Cabo",
-    "format-disconnected": "⚠ Desconectado"
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
   },
   "pulseaudio": {
     "format": "  {volume}%",
