@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YouTube
+Comment=Vídeos e streaming
+Exec=chromium --app=https://www.youtube.com
+Icon=chromium
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=www.youtube.com
