@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Google Drive
+Comment=Arquivos e documentos na nuvem
+Exec=chromium --app=https://drive.google.com
+Icon=chromium
+Terminal=false
+Categories=Network;Office;
+StartupWMClass=drive.google.com
