@@ -1,0 +1,46 @@
+# Bordas da janela
+border.width: 1
+window.active.border.color: #cfd6df
+window.inactive.border.color: #dce1e8
+
+# Espaçamento da barra de título
+padding.width: 10
+padding.height: 6
+window.titlebar.padding.width: 10
+window.titlebar.padding.height: 6
+
+# Fundo da barra de título (paleta clara suave)
+window.active.title.bg: flat solid
+window.active.title.bg.color: #f5f7fa
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #ebeef2
+
+# Título da janela
+window.active.label.bg: parentrelative
+window.active.label.text.color: #2b303a
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #848d9a
+window.label.text.justify: left
+
+# Tamanho e espaçamento dos botões semáforo
+window.button.width: 16
+window.button.height: 16
+window.button.spacing: 6
+
+# Fundo transparente para exibir apenas os ícones SVG
+window.active.button.unpressed.bg: parentrelative
+window.active.button.pressed.bg: parentrelative
+window.active.button.hover.bg: parentrelative
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.pressed.bg: parentrelative
+window.inactive.button.hover.bg: parentrelative
+
+# Estilo do menu de contexto das janelas
+menu.border.width: 1
+menu.border.color: #cfd6df
+menu.items.bg: flat solid
+menu.items.bg.color: #f5f7fa
+menu.items.text.color: #2b303a
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #dce6f2
+menu.items.active.text.color: #1f242d
