@@ -1,29 +1,32 @@
 {
   "layer": "top",
   "position": "bottom",
-  "height": 42,
+  "height": 54,
+  "margin": "0 0 8px 0",
   "modules-left": ["custom/launcher", "custom/files", "custom/chromium"],
   "modules-center": ["wlr/taskbar"],
   "modules-right": [],
 
   "custom/launcher": {
-    "format": " Apps ",
+    "format": "󰣇  Aplicativos",
     "on-click": "fuzzel",
-    "tooltip": false
+    "tooltip": "Buscar aplicativos"
   },
   "custom/files": {
-    "format": "   Arquivos ",
+    "format": "󰉋  Arquivos",
     "on-click": "pcmanfm",
-    "tooltip": "Gerenciador de Arquivos"
+    "tooltip": "Gerenciador de arquivos"
   },
   "custom/chromium": {
-    "format": "   Web ",
+    "format": "󰖟  Web",
     "on-click": "chromium",
-    "tooltip": "Navegador Chromium"
+    "tooltip": "Navegador"
   },
   "wlr/taskbar": {
-    "format": "{icon} {title:.20}",
-    "icon-size": 20,
-    "on-click": "activate"
+    "format": "{icon}",
+    "icon-size": 24,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
   }
 }
