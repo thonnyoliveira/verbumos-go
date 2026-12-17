@@ -50,6 +50,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(data)
             return
 
+        if parsed.path == "/wifi-scan":
+            result = subprocess.run(["nmcli", "-t", "-f", "SSID,SECURITY,SIGNAL", "dev", "wifi", "list", "--rescan", "yes"], capture_output=True, text=True, timeout=25)
+            if result.returncode != 0:
+                self.send_json(503, {"ok": False, "message": "Não foi possível pesquisar redes Wi-Fi. Verifique se o adaptador está ativo."})
+                return
+            networks = []
+            for line in result.stdout.splitlines():
+                parts = line.split(":")
+                if len(parts) >= 3 and parts[0].strip():
+                    networks.append({"ssid": parts[0].strip(), "security": parts[1].strip(), "signal": parts[2].strip()})
+            self.send_json(200, {"ok": True, "networks": networks})
+            return
+
         if parsed.path == "/action":
             from urllib.parse import parse_qs
             mode = parse_qs(parsed.query).get("mode", [""])[0]
@@ -77,6 +90,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == "/wifi-connect":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > 8192:
+                    self.send_json(413, {"ok": False, "message": "Dados inválidos."})
+                    return
+                payload = json.loads(self.rfile.read(length))
+                ssid = str(payload.get("ssid", ""))[:200]
+                password = str(payload.get("password", ""))[:256]
+                if not ssid or "\\n" in ssid or "\\r" in ssid:
+                    self.send_json(400, {"ok": False, "message": "Selecione uma rede válida."})
+                    return
+                command = ["nmcli", "dev", "wifi", "connect", ssid]
+                if password:
+                    command += ["password", password]
+                result = subprocess.run(command, capture_output=True, text=True, timeout=40)
+                if result.returncode != 0:
+                    self.send_json(400, {"ok": False, "message": "Falha na conexão. Confira a senha e tente novamente."})
+                    return
+                self.send_json(200, {"ok": True, "message": "Conectado à rede Wi-Fi."})
+            except (ValueError, json.JSONDecodeError, subprocess.TimeoutExpired, OSError):
+                self.send_json(500, {"ok": False, "message": "Erro ao tentar conectar ao Wi-Fi."})
+            return
+
         if self.path != "/create-user":
             self.send_error(404)
             return
