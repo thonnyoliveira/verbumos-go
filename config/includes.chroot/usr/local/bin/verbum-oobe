@@ -148,10 +148,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     self.send_json(413, {"ok": False, "message": "Dados inválidos."})
                     return
                 payload = json.loads(self.rfile.read(length))
-                ssid = str(payload.get("ssid", ""))[:200]
-                password = str(payload.get("password", ""))[:256]
-                if not ssid or "\n" in ssid or "\r" in ssid:
+                ssid = str(payload.get("ssid", ""))
+                password = str(payload.get("password", ""))
+                # Reject oversized input instead of silently truncating the
+                # network name or password and attempting a different login.
+                if not ssid or len(ssid) > 200 or any(ord(char) < 32 for char in ssid):
                     self.send_json(400, {"ok": False, "message": "Selecione uma rede válida."})
+                    return
+                if len(password) > 256 or "\n" in password or "\r" in password:
+                    self.send_json(400, {"ok": False, "message": "A senha excede o limite permitido ou contém caracteres inválidos."})
                     return
                 command = ["nmcli", "dev", "wifi", "connect", ssid]
                 if password:
