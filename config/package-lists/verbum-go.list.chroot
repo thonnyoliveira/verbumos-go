@@ -20,10 +20,11 @@ libgl1-mesa-dri
 lightdm
 lightdm-gtk-greeter
 
-# Interface Wayland, Barras, Menu e Utilitários (VerbumOS Go)
+# Interface Wayland, Barras, Menu e Utilitários VerbumOS Go
 labwc
 waybar
 fuzzel
+rofi
 mako-notifier
 libnotify-bin
 swaybg
