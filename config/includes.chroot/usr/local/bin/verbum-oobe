@@ -136,7 +136,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 payload = json.loads(self.rfile.read(length))
                 ssid = str(payload.get("ssid", ""))[:200]
                 password = str(payload.get("password", ""))[:256]
-                if not ssid or "\\n" in ssid or "\\r" in ssid:
+                if not ssid or "\n" in ssid or "\r" in ssid:
                     self.send_json(400, {"ok": False, "message": "Selecione uma rede válida."})
                     return
                 command = ["nmcli", "dev", "wifi", "connect", ssid]
