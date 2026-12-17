@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+# F-Droid is an open-source Android app catalogue, installed inside Waydroid.
+if ! command -v waydroid >/dev/null 2>&1; then
+  notify-send "F-Droid" "Instale/prepare o ambiente Android primeiro."; exit 1
+fi
+if [ ! -d /var/lib/waydroid/images ]; then
+  notify-send "F-Droid" "Abra Aplicativos Android uma vez para preparar o Android."; exec /usr/local/bin/verbum-android
+fi
+pkexec systemctl start waydroid-container
+waydroid session start >/dev/null 2>&1 &
+sleep 4
+if ! waydroid app list 2>/dev/null | grep -qi 'org.fdroid.fdroid'; then
+  mkdir -p "$HOME/.cache/verbum-android"
+  apk="$HOME/.cache/verbum-android/F-Droid.apk"
+  if [ ! -s "$apk" ]; then
+    notify-send "Baixando F-Droid" "Obtendo o instalador oficial da loja de aplicativos livres."
+    curl -fL --retry 2 https://f-droid.org/F-Droid.apk -o "$apk"
+  fi
+  waydroid app install "$apk"
+fi
+waydroid app launch org.fdroid.fdroid || waydroid show-full-ui
