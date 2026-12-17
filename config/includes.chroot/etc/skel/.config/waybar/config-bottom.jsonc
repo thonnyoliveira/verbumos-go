@@ -5,14 +5,13 @@
   "margin": "0",
   "modules-left": ["custom/launcher", "custom/files", "custom/chromium"],
   "modules-center": ["wlr/taskbar"],
-  "modules-right": ["tray", "pulseaudio", "battery", "clock", "custom/power"],
-  "custom/launcher": { "format": "", "on-click": "fuzzel", "tooltip": "Menu Verbum · Buscar aplicativos" },
+  "modules-right": ["tray", "pulseaudio", "battery", "clock"],
+  "custom/launcher": { "format": "", "on-click": "fuzzel", "tooltip": "Buscar no Verbum · Aplicativos" },
   "custom/files": { "format": "", "on-click": "pcmanfm", "tooltip": "Arquivos" },
   "custom/chromium": { "format": "", "on-click": "chromium", "tooltip": "Navegador Chromium" },
   "wlr/taskbar": { "format": "{icon} {title}", "icon-size": 20, "tooltip-format": "{title}", "on-click": "activate", "on-click-middle": "close" },
   "tray": { "icon-size": 16, "spacing": 7 },
   "pulseaudio": { "format": " {volume}%", "format-muted": "", "on-click": "pavucontrol", "tooltip": true },
   "battery": { "format": "{icon} {capacity}%", "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂"], "tooltip": true },
-  "clock": { "format": " {:%H:%M}", "tooltip-format": "{:%A, %d de %B de %Y}" },
-  "custom/power": { "format": "", "on-click": "bash /usr/local/bin/verbum-powermenu", "tooltip": "Desligar, reiniciar ou sair" }
+  "clock": { "format": " {:%H:%M}", "tooltip-format": "{:%A, %d de %B de %Y}" }
 }
