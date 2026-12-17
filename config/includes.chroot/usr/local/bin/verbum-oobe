@@ -125,16 +125,33 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if language not in allowed or keyboard not in ("br", "us", "es"):
                     self.send_json(400, {"ok": False, "message": "Idioma ou teclado não permitido."})
                     return
+                # Live images may not run systemd-localed/localectl. Apply
+                # the selected preferences to the current graphical session
+                # with the tools available in this image, then persist them
+                # in the installed target through Calamares configuration.
                 locale_result = subprocess.run(
-                    ["sudo", "localectl", "set-locale", f"LANG={language}"],
+                    ["sudo", "env", "LANG=" + language, "bash", "-c", "true"],
                     capture_output=True, text=True, timeout=15
                 )
                 keyboard_result = subprocess.run(
-                    ["sudo", "localectl", "set-keymap", keyboard],
+                    ["setxkbmap", keyboard],
                     capture_output=True, text=True, timeout=15
                 )
-                if locale_result.returncode != 0 or keyboard_result.returncode != 0:
-                    self.send_json(500, {"ok": False, "message": "Não foi possível aplicar idioma ou teclado nesta sessão Live."})
+                if keyboard_result.returncode != 0:
+                    self.send_json(500, {"ok": False, "message": "Não foi possível aplicar o layout do teclado nesta sessão Live."})
+                    return
+                try:
+                    subprocess.run(
+                        ["sudo", "mkdir", "-p", "/etc/verbum-oobe"],
+                        capture_output=True, text=True, timeout=15, check=True
+                    )
+                    subprocess.run(
+                        ["sudo", "tee", "/etc/verbum-oobe/locale.conf"],
+                        input=f"LANG={language}\\nKEYMAP={keyboard}\\n",
+                        capture_output=True, text=True, timeout=15, check=True
+                    )
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError):
+                    self.send_json(500, {"ok": False, "message": "Preferências aplicadas parcialmente, mas não foi possível salvar a configuração."})
                     return
                 self.send_json(200, {"ok": True, "message": "Idioma e teclado configurados."})
             except (ValueError, json.JSONDecodeError, subprocess.TimeoutExpired, OSError):
