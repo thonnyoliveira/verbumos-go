@@ -1,4 +1,5 @@
-# Base do Sistema Live e Criação do Usuário Temporário
+# Verbum OS Go — reconstrução limpa, desktop XFCE padrão e mínimo
+# Base Live Debian
 live-boot
 live-config
 live-config-systemd
@@ -11,52 +12,44 @@ libpam-systemd
 polkitd
 rfkill
 
-# Servidor Gráfico, Drivers de Entrada e Gerenciador de Login
-xserver-xorg-core
-xserver-xorg-input-all
-x11-xkb-utils
-xinit
-xwayland
-libgl1-mesa-dri
+# Ambiente gráfico funcional, padrão e leve
+xorg
 lightdm
 lightdm-gtk-greeter
+xfce4
+xfce4-terminal
+xfce4-whiskermenu-plugin
+thunar
+thunar-volman
+tumbler
+mousepad
+ristretto
+xfce4-notifyd
+xfce4-power-manager
+xfce4-settings
+xfce4-screenshooter
+fonts-noto
+fonts-dejavu
+papirus-icon-theme
+xcursor-themes
 
-# Interface Wayland, Barras, Menu e Utilitários VerbumOS Go
-labwc
-waybar
-fuzzel
-rofi
-mako-notifier
-libnotify-bin
-swaybg
-wl-clipboard
-grim
-slurp
-brightnessctl
+# Navegador e codecs essenciais
+chromium
+chromium-l10n
+
+# Rede, Wi-Fi, Bluetooth e áudio
+network-manager
+network-manager-gnome
+wpasupplicant
+bluez
+blueman
 pipewire
 pipewire-pulse
 wireplumber
 pavucontrol
-fonts-noto
-fonts-font-awesome
+alsa-utils
 
-# Navegador Web-First, Arquivos, Rede, Bluetooth e Instalador
-chromium
-chromium-l10n
-pcmanfm
-gvfs
-gvfs-backends
-lxpolkit
-network-manager
-network-manager-gnome
-bluez
-blueman
-libspa-0.2-bluetooth
+# Live Installer
 calamares
 calamares-settings-debian
-papirus-icon-theme
-xcursor-themes
-waydroid
 curl
-plymouth
-plymouth-themes
