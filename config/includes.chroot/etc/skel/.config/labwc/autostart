@@ -1,18 +1,32 @@
-# VerbumOS Go — sessão Labwc
-# No Live, iniciar a configuração antes de revelar desktop e painéis.
-if [ -d /run/live/medium ]; then
-  python3 /usr/local/bin/verbum-oobe
+#!/bin/sh
+# VerbumOS Go — sessão Labwc. Inicialização resiliente com logs por usuário.
+LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verbum-session"
+mkdir -p "$LOG_DIR"
+
+start_session_service() {
+  name="$1"
+  shift
+  if pgrep -u "$(id -u)" -x "$name" >/dev/null 2>&1; then
+    echo "$(date -Is) already running: $name" >> "$LOG_DIR/autostart.log"
+    return
+  fi
+  "$@" >> "$LOG_DIR/$name.log" 2>&1 &
+  echo "$(date -Is) launched: $name pid=$!" >> "$LOG_DIR/autostart.log"
+}
+
+# O OOBE é executado apenas no Live; aguarda o processo terminar antes
+# de continuar a montagem da sessão para evitar disputa por foco/recursos.
+if [ -d /run/live/medium ] && [ -x /usr/local/bin/verbum-oobe ]; then
+  python3 /usr/local/bin/verbum-oobe >> "$LOG_DIR/oobe.log" 2>&1
 fi
 
-# Wallpaper oficial, notificações e serviços de sessão
-swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb" >/dev/null 2>&1 &
-mako >/dev/null 2>&1 &
-nm-applet --indicator >/dev/null 2>&1 &
-blueman-applet >/dev/null 2>&1 &
-lxpolkit >/dev/null 2>&1 &
+start_session_service swaybg swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb"
+start_session_service mako mako
+start_session_service nm-applet nm-applet --indicator
+start_session_service blueman-applet blueman-applet
+start_session_service lxpolkit lxpolkit
 
-# Painel superior e barra inferior Verbum
-waybar -c ~/.config/waybar/config-top.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
-# Launch bottom dock after top panel settles to avoid concurrent startup load.
+# Uma única instância por painel; logs permitem identificar falhas/travamentos.
+start_session_service waybar-top waybar -c "$HOME/.config/waybar/config-top.jsonc" -s "$HOME/.config/waybar/style.css"
 sleep 1
-waybar -c ~/.config/waybar/config-bottom.jsonc -s ~/.config/waybar/style.css >/dev/null 2>&1 &
+start_session_service waybar-bottom waybar -c "$HOME/.config/waybar/config-bottom.jsonc" -s "$HOME/.config/waybar/style.css"
