@@ -44,3 +44,36 @@ menu.items.text.color: #2b303a
 menu.items.active.bg: flat solid
 menu.items.active.bg.color: #dce5fb
 menu.items.active.text.color: #394a82
+
+
+# Verbum Go window chrome refinement: clear titlebar, crisp controls, compact frame
+border.width: 2
+padding.width: 12
+padding.height: 7
+window.titlebar.padding.width: 12
+window.titlebar.padding.height: 7
+
+window.active.border.color: #9eb6e8
+window.inactive.border.color: #d0daeb
+
+window.active.title.bg: flat solid
+window.active.title.bg.color: #dceaff
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #e9eef8
+
+window.active.label.bg: parentrelative
+window.active.label.text.color: #24365b
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #7a879f
+window.label.text.justify: center
+
+window.button.width: 18
+window.button.height: 18
+window.button.spacing: 7
+
+window.active.button.unpressed.bg: parentrelative
+window.active.button.pressed.bg: parentrelative
+window.active.button.hover.bg: parentrelative
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.pressed.bg: parentrelative
+window.inactive.button.hover.bg: parentrelative
