@@ -1,42 +1,16 @@
-/* VerbumOS Go — light, polished, restrained transparency */
-* {
-  font-family: "Noto Sans", "Font Awesome 6 Free", sans-serif;
-  font-size: 13px;
-  border: none;
-  min-height: 0;
-}
-window#waybar {
-  color: #20283b;
-  background: #eaf1fb;
-  border-top: 1px solid #cbd8ed;
-}
-#custom-os, #custom-quick-controls, #clock, #tray, #pulseaudio, #battery, #custom-power, #network {
-  margin: 4px 3px;
-  padding: 0 11px;
-  border-radius: 10px;
-  color: #26344c;
-  background: #f7f9fe;
-}
-#custom-os { color: #4b55a4; font-weight: 700; margin-left: 8px; }
-#custom-quick-controls { color: #5265ae; font-weight: 600; background: #dce7f8; }
-#custom-quick-controls:hover { background: #cfddf4; }
-#clock { font-weight: 600; background: #f8faff; border: 1px solid #cbd8ed; }
-#tray { background: transparent; }
-#pulseaudio:hover, #battery:hover, #clock:hover, #network:hover { background: #ffffff; }
-#custom-power { color: #8b4b75; background: #f3e8f5; margin-right: 8px; }
-#custom-power:hover { background: #ffe1e9; color: #b83258; }
-#custom-launcher, #custom-files, #custom-chromium {
-  color: #34415d;
-  background: transparent;
-  border-radius: 10px;
-  margin: 4px 2px;
-  padding: 0 13px;
-  font-weight: 600;
-}
-#custom-launcher { color: #fff; background: #687de0; margin-left: 8px; }
-#custom-launcher:hover { background: #596fd5; }
-#custom-files:hover, #custom-chromium:hover { background: #f7f9fe; }
-#taskbar { background: transparent; margin: 0; padding: 0 8px; }
-#taskbar button { padding: 0 12px; margin: 4px 2px; border-radius: 10px; color: #34415d; background: transparent; transition: background 160ms ease; }
-#taskbar button:hover { background: #f7f9fe; }
-#taskbar button.active { background: #ffffff; color: #4b55a4; border-bottom: 2px solid #7d83dc; font-weight: 700; }
+/* VerbumOS Go — desktop claro azul/lilás, inspirado no layout de referência */
+* { font-family: "Noto Sans", "Font Awesome 6 Free", sans-serif; font-size: 13px; border: none; min-height: 0; }
+window#waybar { color: #26344c; background: rgba(237,244,255,0.96); border: 0; }
+#custom-os, #custom-menu, #clock, #network, #bluetooth, #pulseaudio, #battery, #custom-user, #custom-notifications { margin: 3px 2px; padding: 0 9px; color: #2e3a53; background: transparent; }
+#custom-os { color: #4b55a4; font-weight: 700; padding-left: 12px; }
+#custom-menu { font-size: 12px; }
+#clock { font-weight: 600; }
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #battery:hover, #custom-user:hover, #custom-notifications:hover { background: #dce8fb; border-radius: 8px; }
+window#waybar.bottom { background: rgba(235,242,255,0.92); border: 1px solid rgba(188,204,231,0.9); border-radius: 16px; margin: 0 14px 8px 14px; }
+#custom-launcher { color: #fff; background: #667bdd; font-size: 25px; font-weight: 700; padding: 0 16px; margin: 7px 9px; border-radius: 12px; }
+#custom-search, #custom-files, #custom-chromium, #custom-cloud, #custom-settings { color: #34415d; font-size: 23px; padding: 0 10px; margin: 7px 2px; border-radius: 12px; }
+#custom-search:hover, #custom-files:hover, #custom-chromium:hover, #custom-cloud:hover, #custom-settings:hover { background: #dbe7fb; }
+#taskbar { background: transparent; margin: 0; padding: 0 6px; }
+#taskbar button { padding: 0 7px; margin: 5px 2px; border-radius: 10px; background: transparent; }
+#taskbar button:hover, #taskbar button.active { background: #d8e5fb; }
+#tray { background: transparent; padding: 0 12px; }
