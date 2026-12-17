@@ -20,52 +20,202 @@ selection { background-color: #cddaf8; color: @verbum_ink; }
 progressbar progress, scale highlight { background-image: linear-gradient(to right, @verbum_mint, @verbum_blue, @verbum_lavender); }
 tooltip { background-color: #f8faff; border: 1px solid @verbum_border; border-radius: 8px; }
 
-/* XFCE panel: visual-only Verbum glass/ice treatment */
-#XfcePanelWindow {
-  background-color: transparent;
-}
 
-#XfcePanelWindow .xfce4-panel {
-  background-image: linear-gradient(
-    to bottom,
-    alpha(#f9fcff, 0.94),
-    alpha(#e8effb, 0.92)
-  );
-  border: 1px solid alpha(#c8d6eb, 0.85);
-  border-radius: 14px;
-  box-shadow: 0 3px 14px alpha(#526a9a, 0.12);
-}
-
-#XfcePanelWindow button,
-#XfcePanelWindow togglebutton {
-  background-image: none;
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 3px 7px;
+/* XFCE VerbumOS Go — solid colors first; translucency will be added later */
+.xfce4-panel,
+.xfce4-panel.background {
+  background-color: #edf3fc;
+  color: #20283b;
+  font-weight: 500;
+  border: none;
   box-shadow: none;
 }
 
-#XfcePanelWindow button:hover,
-#XfcePanelWindow togglebutton:hover {
-  background-image: linear-gradient(
-    to bottom,
-    alpha(#ffffff, 0.92),
-    alpha(#dfe9fa, 0.88)
-  );
-  border-color: alpha(#aabce2, 0.75);
+#XfcePanelWindow-1,
+.xfce4-panel.top {
+  background-color: #edf3fc;
+  border-bottom: 1px solid #c8d6eb;
+  box-shadow: 0 2px 8px #d8e1f1;
 }
 
-#XfcePanelWindow button:checked,
-#XfcePanelWindow togglebutton:checked {
-  background-image: linear-gradient(
-    to bottom,
-    alpha(#dce7f8, 0.92),
-    alpha(#e8e3fb, 0.94)
-  );
-  border-color: alpha(#a99aef, 0.8);
+#XfcePanelWindow-2,
+.xfce4-panel.bottom {
+  background-color: #edf3fc;
+  border-top: 1px solid #c8d6eb;
+  border-left: 1px solid #d7e0f0;
+  border-right: 1px solid #d7e0f0;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -3px 12px #d8e1f1;
 }
 
+.xfce4-panel button,
+.xfce4-panel togglebutton {
+  background-color: #edf3fc;
+  color: #20283b;
+  background-image: none;
+  border: 1px solid #edf3fc;
+  border-radius: 10px;
+  padding: 3px 7px;
+  margin: 2px 1px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.xfce4-panel button:hover,
+.xfce4-panel togglebutton:hover {
+  background-color: #dfe9fa;
+  color: #17213a;
+  border-color: #aabce2;
+}
+
+.xfce4-panel button:checked,
+.xfce4-panel button:active,
+.xfce4-panel togglebutton:checked {
+  background-color: #e5e5fb;
+  color: #2e38b8;
+  border-color: #a99aef;
+}
+
+.xfce4-panel .separator,
 #XfcePanelWindow separator {
-  background-color: alpha(#9aaccb, 0.38);
+  background-color: #c8d3e5;
 }
+
+#sn-button { padding: 0 4px; }
+
+#whiskermenu-window {
+  background-color: #f8faff;
+  color: #20283b;
+  border: 1px solid #c8d6eb;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #d5deef;
+}
+
+#whiskermenu-window entry {
+  background-color: #ffffff;
+  color: #20283b;
+  border: 1px solid #c8d6eb;
+  border-radius: 12px;
+  padding: 6px 12px;
+  margin: 6px;
+  box-shadow: none;
+}
+
+#whiskermenu-window entry:focus {
+  border-color: #657ee8;
+  background-color: #ffffff;
+}
+
+#whiskermenu-window treeview {
+  background-color: #f8faff;
+  color: #20283b;
+  border-radius: 10px;
+}
+
+#whiskermenu-window treeview:hover {
+  background-color: #e5edfb;
+}
+
+#whiskermenu-window treeview:selected {
+  background-color: #dce4fa;
+  color: #1e293b;
+}
+
+#whiskermenu-window button {
+  background-color: #f8faff;
+  border: 1px solid #f8faff;
+  border-radius: 10px;
+  color: #20283b;
+  padding: 6px 10px;
+}
+
+#whiskermenu-window button:hover {
+  background-color: #e5edfb;
+  border-color: #c8d6eb;
+}
+
+#whiskermenu-window button:checked {
+  background-color: #dce4fa;
+  color: #2e38b8;
+  border-color: #a99aef;
+  font-weight: 600;
+}
+
+menu, .menu, .popup {
+  background-color: #f9fbff;
+  color: #20283b;
+  border: 1px solid #c8d6eb;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 6px 18px #d5deef;
+}
+
+menu menuitem, .menu menuitem {
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #20283b;
+}
+
+menu menuitem:hover, .menu menuitem:hover {
+  background-color: #e5eafb;
+  color: #1e1b4b;
+}
+
+menu separator, .menu separator {
+  background-color: #d8dfeb;
+  margin: 4px 6px;
+  min-height: 1px;
+}
+
+#XfceNotifyWindow {
+  background-color: #f8faff;
+  color: #20283b;
+  border: 1px solid #c8d6eb;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px #d5deef;
+}
+
+#XfceNotifyWindow label#summary {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#XfceNotifyWindow label#body { color: #475569; }
+
+#XfceNotifyWindow button {
+  background-color: #e5eafb;
+  color: #2e38b8;
+  border: 1px solid #c8d6eb;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+#XfceNotifyWindow button:hover { background-color: #dce4fa; }
+
+tooltip, tooltip.background {
+  background-color: #f8faff;
+  color: #20283b;
+  border: 1px solid #c8d6eb;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px #d5deef;
+}
+
+XfdesktopIconView.view {
+  background-color: #edf3fc;
+  color: #20283b;
+  text-shadow: 0 1px 2px #ffffff;
+}
+
+XfdesktopIconView.view:active {
+  background-color: #dce4fa;
+  border-radius: 8px;
+}
+
+#docklike-plugin button {
+  background-color: #edf3fc;
+  border-radius: 10px;
+  padding: 4px;
+  margin: 2px 3px;
+}
+
+#docklike-plugin button:hover { background-color: #dfe9fa; }
