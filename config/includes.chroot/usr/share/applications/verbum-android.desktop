@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Aplicativos Android
+Name[pt_BR]=Aplicativos Android
+Comment=Executar aplicativos Android no VerbumOS Go
+Exec=/usr/local/bin/verbum-android
+Icon=phone
+Terminal=false
+Type=Application
+Categories=System;Utility;
