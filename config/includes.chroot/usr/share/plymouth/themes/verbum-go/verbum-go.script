@@ -1,6 +1,6 @@
-# Fundo preto puro (#000000) integrado à arte monocromática
-Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
-Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+# Fundo monocromático claro constante durante todo o boot
+Window.SetBackgroundTopColor(0.91, 0.94, 0.98);
+Window.SetBackgroundBottomColor(0.91, 0.94, 0.98);
 
 # Carrega e dimensiona proporcionalmente a tela monocromática
 splash_original = Image("boot-splash.png");
