@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+# VerbumOS Go Android runtime launcher. First run downloads the Android image.
+if ! command -v waydroid >/dev/null 2>&1; then
+  notify-send "Android no Verbum" "O Waydroid não está instalado neste sistema."; exit 1
+fi
+if [ ! -d /var/lib/waydroid/images ]; then
+  notify-send "Preparando Android" "A primeira inicialização baixa a imagem Android. Isso exige internet e alguns GB livres."
+  pkexec waydroid init
+fi
+pkexec systemctl start waydroid-container
+waydroid session start >/dev/null 2>&1 &
+sleep 4
+waydroid show-full-ui
