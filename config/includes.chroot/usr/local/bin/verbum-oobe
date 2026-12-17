@@ -53,7 +53,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if parsed.path == "/action":
             from urllib.parse import parse_qs
             mode = parse_qs(parsed.query).get("mode", [""])[0]
-            if mode not in ("install", "try", "cancel-user"):
+            if mode not in ("install", "try", "cancel-user", "wifi"):
                 self.send_json(400, {"ok": False, "message": "Ação inválida."})
                 return
             try:
