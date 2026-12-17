@@ -5,6 +5,7 @@ on:
     branches:
       - visual/verbum-desktop-v1
       - rebuild/minimal-xfce-clean
+      - rebuild/debian13-xfce-stock-base
   workflow_dispatch:
 
 jobs:
@@ -29,7 +30,6 @@ jobs:
           sudo cp -a . /srv/debian-build/workspace/
           sudo chmod +x /srv/debian-build/workspace/auto/* || true
           sudo chmod +x /srv/debian-build/workspace/config/hooks/normal/*.hook.chroot || true
-          sudo chmod +x /srv/debian-build/workspace/config/includes.chroot/usr/local/bin/* || true
 
       - name: Compilar ISO no Debian 13 oficial
         run: |
