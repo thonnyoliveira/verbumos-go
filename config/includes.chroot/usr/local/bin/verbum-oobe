@@ -56,9 +56,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_json(503, {"ok": False, "message": "Não foi possível pesquisar redes Wi-Fi. Verifique se o adaptador está ativo."})
                 return
             networks = []
-            # nmcli escapes colons inside SSIDs; split only unescaped separators.
+            # nmcli uses backslash escapes in terse output. A separator is
+            # escaped only when preceded by an odd number of backslashes.
             for line in result.stdout.splitlines():
-                parts = re.split(r"(?<!\\):", line, maxsplit=2)
+                parts = []
+                field = []
+                escaped = False
+                for char in line:
+                    if char == ":" and not escaped and len(parts) < 2:
+                        parts.append("".join(field))
+                        field = []
+                        continue
+                    field.append(char)
+                    if char == "\\" and not escaped:
+                        escaped = True
+                    else:
+                        escaped = False
+                parts.append("".join(field))
                 parts = [re.sub(r"\\([\\:])", r"\1", value) for value in parts]
                 if len(parts) == 3 and parts[0].strip():
                     networks.append({"ssid": parts[0].strip(), "security": parts[1].strip(), "signal": parts[2].strip()})
