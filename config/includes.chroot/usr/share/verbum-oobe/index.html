@@ -94,9 +94,19 @@ button { font:inherit; cursor:pointer; transition:transform .16s ease, box-shado
       </div>
       <div class="owl-hero"><img src="/owl-logo.png" alt="Coruja VerbumOS"></div>
     </div>
-    <div class="footer"><span class="footer-note">Bem-vindo à família Verbum.</span><button class="btn-primary" onclick="go('screen-choice')">Começar <span aria-hidden="true">→</span></button></div>
+    <div class="footer"><span class="footer-note">Bem-vindo à família Verbum.</span><button class="btn-primary" onclick="go('screen-locale')">Começar <span aria-hidden="true">→</span></button></div>
   </div>
 
+    <div id="screen-locale" class="screen">
+    <div><button class="btn-back" onclick="go('screen-welcome')">← Voltar</button>
+      <div class="choice-left"><div class="eyebrow">Preferências regionais</div><h2>Idioma e teclado</h2><p>Escolha o idioma da interface e o layout físico do teclado.</p>
+      <div class="form-box"><label for="language">Idioma</label><select id="language"><option value="pt_BR.UTF-8">Português (Brasil)</option><option value="en_US.UTF-8">English (United States)</option><option value="es_ES.UTF-8">Español</option></select><label for="keyboard">Layout do teclado</label><select id="keyboard"><option value="br">Português (Brasil ABNT2)</option><option value="us">English (US)</option><option value="es">Español</option></select></div></div>
+    </div><div class="footer"><span id="locale-msg" class="status"></span><div class="actions"><button class="btn-secondary" onclick="go('screen-welcome')">Voltar</button><button class="btn-primary" onclick="saveLocale()">Continuar →</button></div></div>
+  </div>
+  <div id="screen-wifi" class="screen">
+    <div><button class="btn-back" onclick="go('screen-locale')">← Voltar</button><div class="choice-left"><div class="eyebrow">Conectividade</div><h2>Conecte-se à rede</h2><p>Configure o Wi-Fi agora ou depois. O VerbumOS Go não exige conexão para continuar.</p><div class="form-box"><button class="btn-secondary" onclick="openWifi()">Abrir configurações de rede</button><p id="wifi-msg" class="status">Selecione uma rede e informe a senha no painel de rede.</p></div></div></div>
+    <div class="footer"><span class="footer-note">Você pode continuar offline.</span><div class="actions"><button class="btn-secondary" onclick="go('screen-locale')">Voltar</button><button class="btn-primary" onclick="go('screen-choice')">Continuar →</button></div></div>
+  </div>
   <div id="screen-choice" class="screen">
     <div><button class="btn-back" onclick="go('screen-welcome')">← Voltar</button>
       <div class="choice-grid">
@@ -123,6 +133,7 @@ button { font:inherit; cursor:pointer; transition:transform .16s ease, box-shado
 <script>
 let mode='install';
 if(window.location.hash==='#create-user') go('screen-user');
+async function saveLocale(){const language=document.getElementById('language').value;const keyboard=document.getElementById('keyboard').value;document.getElementById('locale-msg').textContent='Aplicando preferências…';try{const response=await fetch('/action?mode=configure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language,keyboard})});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.message||'Falha');go('screen-wifi');}catch(e){document.getElementById('locale-msg').textContent='Não foi possível aplicar agora; continue e ajuste depois.';go('screen-wifi');}}function openWifi(){fetch('/action?mode=wifi').then(r=>r.json()).then(j=>document.getElementById('wifi-msg').textContent=j.ok?'Configurações de rede abertas.':'Não foi possível abrir o painel de rede.');}
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 function selectMode(m){mode=m;document.getElementById('card-install').classList.toggle('selected',m==='install');document.getElementById('card-try').classList.toggle('selected',m==='try');}
 async function confirmChoice(){
