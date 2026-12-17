@@ -14,6 +14,7 @@ rfkill
 # Servidor Gráfico, Drivers de Entrada e Gerenciador de Login
 xserver-xorg-core
 xserver-xorg-input-all
+x11-xkb-utils
 xinit
 xwayland
 libgl1-mesa-dri
