@@ -92,6 +92,39 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == "/action?mode=configure":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > 4096:
+                    self.send_json(413, {"ok": False, "message": "Dados inválidos."})
+                    return
+                payload = json.loads(self.rfile.read(length))
+                language = str(payload.get("language", ""))
+                keyboard = str(payload.get("keyboard", ""))
+                allowed = {
+                    "pt_BR.UTF-8": "br",
+                    "en_US.UTF-8": "us",
+                    "es_ES.UTF-8": "es"
+                }
+                if language not in allowed or keyboard not in ("br", "us", "es"):
+                    self.send_json(400, {"ok": False, "message": "Idioma ou teclado não permitido."})
+                    return
+                locale_result = subprocess.run(
+                    ["sudo", "localectl", "set-locale", f"LANG={language}"],
+                    capture_output=True, text=True, timeout=15
+                )
+                keyboard_result = subprocess.run(
+                    ["sudo", "localectl", "set-keymap", keyboard],
+                    capture_output=True, text=True, timeout=15
+                )
+                if locale_result.returncode != 0 or keyboard_result.returncode != 0:
+                    self.send_json(500, {"ok": False, "message": "Não foi possível aplicar idioma ou teclado nesta sessão Live."})
+                    return
+                self.send_json(200, {"ok": True, "message": "Idioma e teclado configurados."})
+            except (ValueError, json.JSONDecodeError, subprocess.TimeoutExpired, OSError):
+                self.send_json(500, {"ok": False, "message": "Erro ao aplicar idioma e teclado."})
+            return
+
         if self.path == "/wifi-connect":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
