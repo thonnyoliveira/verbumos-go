@@ -19,3 +19,53 @@ menuitem:hover, modelbutton:hover { background-image: linear-gradient(to right, 
 selection { background-color: #cddaf8; color: @verbum_ink; }
 progressbar progress, scale highlight { background-image: linear-gradient(to right, @verbum_mint, @verbum_blue, @verbum_lavender); }
 tooltip { background-color: #f8faff; border: 1px solid @verbum_border; border-radius: 8px; }
+
+/* XFCE panel: visual-only Verbum glass/ice treatment */
+#XfcePanelWindow {
+  background-color: transparent;
+}
+
+#XfcePanelWindow .xfce4-panel {
+  background-image: linear-gradient(
+    to bottom,
+    alpha(#f9fcff, 0.94),
+    alpha(#e8effb, 0.92)
+  );
+  border: 1px solid alpha(#c8d6eb, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 3px 14px alpha(#526a9a, 0.12);
+}
+
+#XfcePanelWindow button,
+#XfcePanelWindow togglebutton {
+  background-image: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 3px 7px;
+  box-shadow: none;
+}
+
+#XfcePanelWindow button:hover,
+#XfcePanelWindow togglebutton:hover {
+  background-image: linear-gradient(
+    to bottom,
+    alpha(#ffffff, 0.92),
+    alpha(#dfe9fa, 0.88)
+  );
+  border-color: alpha(#aabce2, 0.75);
+}
+
+#XfcePanelWindow button:checked,
+#XfcePanelWindow togglebutton:checked {
+  background-image: linear-gradient(
+    to bottom,
+    alpha(#dce7f8, 0.92),
+    alpha(#e8e3fb, 0.94)
+  );
+  border-color: alpha(#a99aef, 0.8);
+}
+
+#XfcePanelWindow separator {
+  background-color: alpha(#9aaccb, 0.38);
+}
