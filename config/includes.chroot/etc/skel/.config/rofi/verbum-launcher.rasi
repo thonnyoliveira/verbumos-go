@@ -1,0 +1,21 @@
+configuration {
+  modi: "drun";
+  show-icons: true;
+  display-drun: "Aplicativos";
+  drun-display-format: "{name}";
+  icon-theme: "Papirus";
+  font: "Noto Sans 12";
+  sorting-method: "fzf";
+  matching: "fuzzy";
+}
+* { background-color: #eaf1fb; text-color: #26344c; }
+window { width: 720px; border: 1px solid #c4d4ef; border-radius: 20px; padding: 22px; location: center; anchor: center; }
+mainbox { spacing: 16px; children: [ inputbar, listview ]; }
+inputbar { background-color: #ffffff; border: 1px solid #d4e0f3; border-radius: 14px; padding: 14px; children: [ prompt, entry ]; }
+prompt { text-color: #687bdd; }
+entry { placeholder: "Pesquisar aplicativos e configurações…"; }
+listview { columns: 5; lines: 4; spacing: 12px; fixed-height: false; }
+element { orientation: vertical; border-radius: 14px; padding: 12px; }
+element selected { background-color: #d5e2fa; }
+element-icon { size: 42px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; vertical-align: 0.5; }
