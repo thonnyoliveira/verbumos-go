@@ -219,3 +219,66 @@ XfdesktopIconView.view:active {
 }
 
 #docklike-plugin button:hover { background-color: #dfe9fa; }
+
+
+/* Verbum Go visual step: distinct ice-blue/lavender panel and dock surfaces */
+#XfcePanelWindow-1,
+#XfcePanelWindow-1.xfce4-panel,
+.xfce4-panel.top {
+  background-image: linear-gradient(to right, #dceeff, #e8e4ff);
+  background-color: #e2ebff;
+  color: #20283b;
+  border-bottom: 1px solid #b8c9ee;
+  box-shadow: 0 2px 10px #c8d5eb;
+}
+
+#XfcePanelWindow-2,
+#XfcePanelWindow-2.xfce4-panel,
+.xfce4-panel.bottom {
+  background-image: linear-gradient(to right, #e5f2ff, #f0eaff);
+  background-color: #e8efff;
+  color: #20283b;
+  border: 1px solid #bdccec;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -3px 14px #c7d4ed;
+}
+
+.xfce4-panel button,
+.xfce4-panel togglebutton {
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  color: #283653;
+  border-radius: 10px;
+}
+
+.xfce4-panel button:hover,
+.xfce4-panel togglebutton:hover {
+  background-image: linear-gradient(to bottom, #f7fbff, #d8e6ff);
+  background-color: #d8e6ff;
+  border-color: #b5c8ee;
+}
+
+.xfce4-panel button:checked,
+.xfce4-panel button:active,
+.xfce4-panel togglebutton:checked {
+  background-image: linear-gradient(to bottom, #d8e5ff, #e4ddff);
+  background-color: #dce5ff;
+  border-color: #9fafe8;
+  color: #3b3da5;
+}
+
+#docklike-plugin button {
+  background-image: linear-gradient(to bottom, #f7fbff, #e2eaff);
+  background-color: #e5edff;
+  border: 1px solid #c1d0ef;
+  border-radius: 12px;
+  padding: 5px;
+  margin: 3px 4px;
+}
+
+#docklike-plugin button:hover {
+  background-image: linear-gradient(to bottom, #ffffff, #d8e4ff);
+  background-color: #d8e4ff;
+  border-color: #aabce8;
+}
