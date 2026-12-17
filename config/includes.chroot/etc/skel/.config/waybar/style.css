@@ -1,4 +1,4 @@
-/* VerbumOS Go — Verbum Linux shared light glass visual language */
+/* VerbumOS Go — light, polished, restrained transparency */
 * {
   font-family: "Noto Sans", "Font Awesome 6 Free", sans-serif;
   font-size: 13px;
@@ -7,26 +7,24 @@
 }
 window#waybar {
   color: #20283b;
-  background: rgba(235, 243, 255, 0.90);
-  border-top: 1px solid rgba(180, 199, 229, 0.72);
+  background: #eaf1fb;
+  border-top: 1px solid #cbd8ed;
 }
-#custom-os, #custom-quick-controls, #clock, #tray, #pulseaudio, #battery, #custom-power {
+#custom-os, #custom-quick-controls, #clock, #tray, #pulseaudio, #battery, #custom-power, #network {
   margin: 4px 3px;
   padding: 0 11px;
-  border-radius: 12px;
+  border-radius: 10px;
   color: #26344c;
-  background: rgba(255, 255, 255, 0.54);
+  background: #f7f9fe;
 }
-#custom-os { color: #4b55a4; font-weight: 700; letter-spacing: 0.2px; margin-left: 8px; }
-#custom-quick-controls { color: #5265ae; font-weight: 600; background: rgba(221, 231, 250, 0.76); }
-#custom-quick-controls:hover { background: rgba(205, 220, 248, 0.96); }
-#clock { font-weight: 600; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(191, 207, 237, 0.48); }
+#custom-os { color: #4b55a4; font-weight: 700; margin-left: 8px; }
+#custom-quick-controls { color: #5265ae; font-weight: 600; background: #dce7f8; }
+#custom-quick-controls:hover { background: #cfddf4; }
+#clock { font-weight: 600; background: #f8faff; border: 1px solid #cbd8ed; }
 #tray { background: transparent; }
-#pulseaudio:hover, #battery:hover, #clock:hover { background: rgba(255, 255, 255, 0.94); }
-#custom-power { color: #8b4b75; background: rgba(244, 229, 246, 0.76); margin-right: 8px; }
-#custom-power:hover { background: rgba(255, 224, 232, 0.95); color: #b83258; }
-
-/* Full-width taskbar — integrated panel, explicitly not a floating macOS dock */
+#pulseaudio:hover, #battery:hover, #clock:hover, #network:hover { background: #ffffff; }
+#custom-power { color: #8b4b75; background: #f3e8f5; margin-right: 8px; }
+#custom-power:hover { background: #ffe1e9; color: #b83258; }
 #custom-launcher, #custom-files, #custom-chromium {
   color: #34415d;
   background: transparent;
@@ -35,26 +33,10 @@ window#waybar {
   padding: 0 13px;
   font-weight: 600;
 }
-#custom-launcher {
-  color: #fff;
-  background: linear-gradient(135deg, #657ee8 0%, #8b73d8 100%);
-  margin-left: 8px;
-}
-#custom-launcher:hover { background: linear-gradient(135deg, #5872dc 0%, #8067ce 100%); }
-#custom-files:hover, #custom-chromium:hover { background: rgba(255, 255, 255, 0.82); }
+#custom-launcher { color: #fff; background: #687de0; margin-left: 8px; }
+#custom-launcher:hover { background: #596fd5; }
+#custom-files:hover, #custom-chromium:hover { background: #f7f9fe; }
 #taskbar { background: transparent; margin: 0; padding: 0 8px; }
-#taskbar button {
-  padding: 0 12px;
-  margin: 4px 2px;
-  border-radius: 10px;
-  color: #34415d;
-  background: transparent;
-  transition: background 160ms ease;
-}
-#taskbar button:hover { background: rgba(255, 255, 255, 0.72); }
-#taskbar button.active {
-  background: rgba(255, 255, 255, 0.86);
-  color: #4b55a4;
-  border-bottom: 2px solid #7d83dc;
-  font-weight: 700;
-}
+#taskbar button { padding: 0 12px; margin: 4px 2px; border-radius: 10px; color: #34415d; background: transparent; transition: background 160ms ease; }
+#taskbar button:hover { background: #f7f9fe; }
+#taskbar button.active { background: #ffffff; color: #4b55a4; border-bottom: 2px solid #7d83dc; font-weight: 700; }
