@@ -1,8 +1,9 @@
 {
-  "layer": "top",
+  "layer": "bottom",
   "position": "top",
   "height": 38,
   "margin": "0",
+  "exclusive": false,
   "modules-left": ["custom/os", "custom/quick-controls"],
   "modules-center": ["clock"],
   "modules-right": ["network", "custom/power"],
