@@ -77,8 +77,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except OSError:
                 self.send_json(500, {"ok": False, "message": "Não foi possível iniciar o processo solicitado."})
                 return
-            self.send_json(200, {"ok": True})
-            if browser_proc:
+            # Wi-Fi setup is an OOBE step, not a desktop exit.
+            # Keep the welcome browser open so the user can scan/connect or continue offline.
+            self.send_json(200, {"ok": True, "mode": mode})
+            if mode in ("install", "cancel-user") and browser_proc:
                 browser_proc.terminate()
             return
 
