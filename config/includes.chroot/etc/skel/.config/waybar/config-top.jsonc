@@ -4,12 +4,16 @@
   "height": 38,
   "margin": "0",
   "exclusive": false,
-  "modules-left": ["custom/os", "custom/quick-controls"],
+  "modules-left": ["custom/os", "custom/menu"],
   "modules-center": ["clock"],
-  "modules-right": ["network", "custom/power"],
-  "custom/quick-controls": { "format": "☷  Controles", "on-click": "bash /usr/local/bin/verbum-quick-controls", "tooltip": "Wi-Fi, Bluetooth, brilho, áudio e notificações" },
-  "custom/os": { "format": "✦  VerbumOS Go", "tooltip": false },
-  "clock": { "format": "󰥔  {:%a, %d %b  ·  %H:%M}", "tooltip-format": "{:%A, %d de %B de %Y}" },
-  "network": { "format-wifi": "  {essid}", "format-ethernet": "󰈀  Conectado", "format-disconnected": "󰖪  Sem rede", "tooltip-format": "{ifname}: {ipaddr}", "on-click": "nm-connection-editor" },
-  "custom/power": { "format": "⏻", "on-click": "bash /usr/local/bin/verbum-powermenu", "tooltip": "Desligar, reiniciar ou sair" }
+  "modules-right": ["network", "bluetooth", "pulseaudio", "battery", "custom/user", "custom/notifications"],
+  "custom/os": { "format": "◈  Verbum OS Go", "tooltip": false },
+  "custom/menu": { "format": "Arquivo   Editar   Favoritos   Histórico   Ferramentas", "tooltip": "Atalhos do ambiente" },
+  "clock": { "format": "{:%a, %d de %B de %Y}", "tooltip-format": "{:%A, %d de %B de %Y · %H:%M}" },
+  "network": { "format-wifi": "", "format-ethernet": "󰈀", "format-disconnected": "󰖪", "tooltip-format": "{ifname}: {ipaddr}", "on-click": "nm-connection-editor" },
+  "bluetooth": { "format": "", "format-disabled": "󰂲", "tooltip": true, "on-click": "blueman-manager" },
+  "pulseaudio": { "format": "", "format-muted": "", "tooltip": "{volume}%", "on-click": "pavucontrol" },
+  "battery": { "format": " {capacity}%", "tooltip": true },
+  "custom/user": { "format": "", "on-click": "verbum-powermenu", "tooltip": "Sessão e energia" },
+  "custom/notifications": { "format": "", "on-click": "makoctl dismiss --all", "tooltip": "Limpar notificações" }
 }
