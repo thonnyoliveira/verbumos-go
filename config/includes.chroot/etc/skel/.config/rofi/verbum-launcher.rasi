@@ -16,6 +16,6 @@ prompt { text-color: #687bdd; }
 entry { placeholder: "Pesquisar aplicativos e configurações…"; }
 listview { columns: 5; lines: 4; spacing: 12px; fixed-height: false; }
 element { orientation: vertical; border-radius: 14px; padding: 12px; }
-element selected { background-color: #d5e2fa; }
+element selected.normal { background-color: rgb(213,226,250); }
 element-icon { size: 42px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; vertical-align: 0.5; }
