@@ -13,16 +13,9 @@
 body {
   min-height: 100vh; color: var(--ink); display: grid; place-items: center;
   padding: 28px; overflow: hidden;
-  background:
-    radial-gradient(ellipse at 12% 12%, rgba(143, 197, 255, .55), transparent 42%),
-    radial-gradient(ellipse at 88% 82%, rgba(190, 159, 244, .48), transparent 45%),
-    linear-gradient(135deg, #edf5ff 0%, #f3f0fc 52%, #e8f1ff 100%);
+  background: #e9eff8;
 }
-body::before, body::after {
-  content: ""; position: fixed; border-radius: 50%; filter: blur(2px); pointer-events: none;
-}
-body::before { width: 340px; height: 340px; left: -120px; bottom: -140px; background: rgba(123, 167, 244, .18); }
-body::after { width: 420px; height: 420px; right: -170px; top: -190px; background: rgba(160, 126, 225, .18); }
+body::before, body::after { display: none; }
 .container {
   position: relative; width: min(1040px, 94vw); min-height: 570px; padding: 52px 64px;
   border-radius: 30px; border: 1px solid rgba(255,255,255,.92);
