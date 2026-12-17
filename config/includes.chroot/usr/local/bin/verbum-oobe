@@ -51,14 +51,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/wifi-scan":
-            result = subprocess.run(["nmcli", "-t", "-f", "SSID,SECURITY,SIGNAL", "dev", "wifi", "list", "--rescan", "yes"], capture_output=True, text=True, timeout=25)
+            result = subprocess.run(["nmcli", "-t", "--escape", "yes", "-f", "SSID,SECURITY,SIGNAL", "dev", "wifi", "list", "--rescan", "yes"], capture_output=True, text=True, timeout=25)
             if result.returncode != 0:
                 self.send_json(503, {"ok": False, "message": "Não foi possível pesquisar redes Wi-Fi. Verifique se o adaptador está ativo."})
                 return
             networks = []
+            # nmcli escapes colons inside SSIDs; split only unescaped separators.
             for line in result.stdout.splitlines():
-                parts = line.split(":")
-                if len(parts) >= 3 and parts[0].strip():
+                parts = re.split(r"(?<!\\):", line, maxsplit=2)
+                parts = [re.sub(r"\\([\\:])", r"\1", value) for value in parts]
+                if len(parts) == 3 and parts[0].strip():
                     networks.append({"ssid": parts[0].strip(), "security": parts[1].strip(), "signal": parts[2].strip()})
             self.send_json(200, {"ok": True, "networks": networks})
             return
