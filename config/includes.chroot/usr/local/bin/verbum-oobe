@@ -80,7 +80,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             # Wi-Fi setup is an OOBE step, not a desktop exit.
             # Keep the welcome browser open so the user can scan/connect or continue offline.
             self.send_json(200, {"ok": True, "mode": mode})
-            if mode in ("install", "cancel-user") and browser_proc:
+            if mode in ("install", "try", "cancel-user") and browser_proc:
                 browser_proc.terminate()
             return
 
