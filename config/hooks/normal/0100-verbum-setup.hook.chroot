@@ -6,6 +6,8 @@ chmod +x /usr/local/bin/verbum-quick-controls || true
 chmod +x /usr/local/bin/verbum-session || true
 chmod +x /usr/local/bin/verbum-oobe || true
 chmod +x /usr/local/bin/verbum-create-user-session || true
+chmod +x /usr/local/bin/verbum-android || true
+chmod +x /usr/local/bin/verbum-android-store || true
 
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
 systemctl enable lightdm || true
