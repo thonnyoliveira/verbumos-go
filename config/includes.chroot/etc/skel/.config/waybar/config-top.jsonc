@@ -5,39 +5,10 @@
   "margin": "0",
   "modules-left": ["custom/os", "custom/quick-controls"],
   "modules-center": ["clock"],
-  "modules-right": [],
-
-  "custom/quick-controls": {
-    "format": "☷  Controles",
-    "on-click": "bash /usr/local/bin/verbum-quick-controls",
-    "tooltip": "Wi-Fi, Bluetooth, brilho, áudio e notificações"
-  },
-  "custom/os": {
-    "format": "✦  VerbumOS Go",
-    "tooltip": false
-  },
-  "clock": {
-    "format": "󰥔  {:%a, %d %b  ·  %H:%M}",
-    "tooltip-format": "{:%A, %d de %B de %Y}"
-  },
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8
-  },
-  "pulseaudio": {
-    "format": "󰕾  {volume}%",
-    "format-muted": "󰖁  Mudo",
-    "on-click": "pavucontrol",
-    "tooltip": true
-  },
-  "battery": {
-    "format": "{icon}  {capacity}%",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂"],
-    "tooltip": true
-  },
-  "custom/power": {
-    "format": "⏻",
-    "on-click": "bash /usr/local/bin/verbum-powermenu",
-    "tooltip": "Desligar, reiniciar ou sair"
-  }
+  "modules-right": ["network", "custom/power"],
+  "custom/quick-controls": { "format": "☷  Controles", "on-click": "bash /usr/local/bin/verbum-quick-controls", "tooltip": "Wi-Fi, Bluetooth, brilho, áudio e notificações" },
+  "custom/os": { "format": "✦  VerbumOS Go", "tooltip": false },
+  "clock": { "format": "󰥔  {:%a, %d %b  ·  %H:%M}", "tooltip-format": "{:%A, %d de %B de %Y}" },
+  "network": { "format-wifi": "  {essid}", "format-ethernet": "󰈀  Conectado", "format-disconnected": "󰖪  Sem rede", "tooltip-format": "{ifname}: {ipaddr}", "on-click": "nm-connection-editor" },
+  "custom/power": { "format": "⏻", "on-click": "bash /usr/local/bin/verbum-powermenu", "tooltip": "Desligar, reiniciar ou sair" }
 }
