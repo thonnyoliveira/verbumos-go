@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - visual/verbum-desktop-v1
+      - rebuild/minimal-xfce-clean
   workflow_dispatch:
 
 jobs:
