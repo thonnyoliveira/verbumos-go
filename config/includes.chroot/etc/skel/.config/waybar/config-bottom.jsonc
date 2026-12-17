@@ -1,8 +1,9 @@
 {
-  "layer": "top",
+  "layer": "bottom",
   "position": "bottom",
   "height": 48,
   "margin": "0",
+  "exclusive": false,
   "modules-left": ["custom/launcher", "custom/files", "custom/chromium"],
   "modules-center": ["wlr/taskbar"],
   "modules-right": ["tray", "pulseaudio", "battery", "clock"],
