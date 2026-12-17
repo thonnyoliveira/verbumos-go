@@ -14,12 +14,8 @@ start_session_service() {
   echo "$(date -Is) launched: $name pid=$!" >> "$LOG_DIR/autostart.log"
 }
 
-# O OOBE é executado apenas no Live; aguarda o processo terminar antes
-# de continuar a montagem da sessão para evitar disputa por foco/recursos.
-if [ -d /run/live/medium ] && [ -x /usr/local/bin/verbum-oobe ]; then
-  python3 /usr/local/bin/verbum-oobe >> "$LOG_DIR/oobe.log" 2>&1
-fi
-
+# O fluxo padrão Debian Live inicia o desktop sem bloquear em um OOBE
+# proprietário. A configuração inicial fica disponível como aplicativo.
 start_session_service swaybg swaybg -i /usr/share/backgrounds/verbumos-go/wallpaper.jpeg -m fill -c "#e9effb"
 start_session_service mako mako
 start_session_service nm-applet nm-applet --indicator
