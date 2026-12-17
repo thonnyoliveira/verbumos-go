@@ -1,5 +1,0 @@
-[Desktop Entry]
-Name=Criar conta local
-Comment=Adicionar um novo usuário local neste computador
-Exec=/usr/local/bin/verbum-create-user-session
-Type=Application
