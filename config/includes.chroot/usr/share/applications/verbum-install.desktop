@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Verbum OS Go
+Name[pt_BR]=Instalar Verbum OS Go
+Comment=Launch the standard Calamares installer
+Comment[pt_BR]=Abrir o instalador padrão Calamares
+Exec=sh -c 'if [ -d /run/live/medium ]; then sudo -E calamares; else zenity --info --text="O instalador só pode ser iniciado no modo Live."; fi'
+Icon=system-software-install
+Terminal=false
+Categories=System;
