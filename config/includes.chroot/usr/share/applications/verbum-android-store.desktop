@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Loja Android Livre (F-Droid)
+Name[pt_BR]=Loja Android Livre (F-Droid)
+Comment=Catálogo de aplicativos Android livres e de código aberto
+Exec=/usr/local/bin/verbum-android-store
+Icon=software-center
+Terminal=false
+Type=Application
+Categories=System;Utility;
