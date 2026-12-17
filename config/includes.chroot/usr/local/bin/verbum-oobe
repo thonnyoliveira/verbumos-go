@@ -129,10 +129,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 # the selected preferences to the current graphical session
                 # with the tools available in this image, then persist them
                 # in the installed target through Calamares configuration.
-                locale_result = subprocess.run(
-                    ["sudo", "env", "LANG=" + language, "bash", "-c", "true"],
-                    capture_output=True, text=True, timeout=15
-                )
                 keyboard_result = subprocess.run(
                     ["setxkbmap", keyboard],
                     capture_output=True, text=True, timeout=15
