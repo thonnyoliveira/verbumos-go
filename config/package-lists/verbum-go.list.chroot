@@ -1,4 +1,4 @@
-# Verbum OS Go — base Debian Live com XFCE padrão
+# Debian Live system
 live-boot
 live-config
 live-config-systemd
@@ -7,11 +7,10 @@ user-setup
 sudo
 locales
 dbus
-libpam-systemd
 polkitd
 rfkill
 
-# Desktop XFCE original do Debian
+# XFCE desktop (Debian-maintained components)
 xorg
 xfce4
 xfce4-session
@@ -31,21 +30,22 @@ xfce4-power-manager
 xfce4-settings
 xfce4-screenshooter
 
-# Login padrão
+# Login
 lightdm
 lightdm-gtk-greeter
 
-# Tema e ícones consolidados (branding será aplicado após validar a base)
+# Debian/XFCE theme and icons
+greybird-gtk-theme
 papirus-icon-theme
 fonts-noto
 fonts-dejavu
 xcursor-themes
 
-# Navegador
+# Browser
 chromium
 chromium-l10n
 
-# Rede, Bluetooth e áudio
+# Network, Bluetooth and audio
 network-manager
 network-manager-gnome
 wpasupplicant
@@ -57,7 +57,7 @@ wireplumber
 pavucontrol
 alsa-utils
 
-# Instalador
+# Installer
 calamares
 calamares-settings-debian
 curl
